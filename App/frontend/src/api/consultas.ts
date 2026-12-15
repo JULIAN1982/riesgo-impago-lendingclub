@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { guardarArchivo } from '@/lib/descarga'
 import { conCuerpo, pedir, pedirArchivo } from './cliente'
+import { esperaReintento, reintentarSinRespuesta } from './reintentos'
 import type {
   AcercaModelo,
   AccesoSolicitud,
@@ -86,7 +87,8 @@ export const useAbrirSolicitud = (acceso: AccesoSolicitud | null) =>
     queryFn: () =>
       pedir<ConversacionAbierta>('/agente/solicitud', conCuerpo('POST', acceso)),
     enabled: acceso !== null,
-    retry: false,
+    retry: reintentarSinRespuesta, // si el servidor respondió, no: gastaría otro intento del bloqueo
+    retryDelay: esperaReintento,
     gcTime: 0,
     ...FIJO,
   })

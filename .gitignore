@@ -48,3 +48,6 @@ dist/
 .claude/
 .DS_Store
 Thumbs.db
+
+# Videos de demostración
+*.mp4

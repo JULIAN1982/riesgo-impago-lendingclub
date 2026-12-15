@@ -2,6 +2,26 @@
 
 Este archivo es la especificación de la aplicación. Léelo completo antes de cada tarea.
 
+## Estado actual (15 de diciembre de 2026)
+
+**Terminado**
+
+- Todas las fases y pantallas: Evaluar, Historial, vista del analista, ÁNGEL, "Acerca del modelo" y modo demostración.
+- App publicada en Render: https://riesgo-impago-lendingclub.onrender.com
+- Base de datos en Neon (proyecto `riesgo-impago`, PostgreSQL 17, AWS US East, N. Virginia).
+- Reintento cuando no hubo respuesta del servidor (opción A, sección 13).
+
+**Pendiente**
+
+- a) Prueba de la limpieza diaria: Julián la hace el 16 de diciembre. En el Historial deben quedar 20 solicitudes, sin la n.º 21 ni la n.º 22 (esta la creó al grabar un video de demostración).
+- b) Probar el reintento en la app publicada.
+- c) Revisar el notebook antes de subirlo a GitHub: salidas con datos personales y peso del archivo, para que se vean las gráficas. No tocarlo hasta que Julián lo pida.
+- d) Agregar al `README.md` una sección "Resultados principales" con 5 o 6 gráficas de `Reports`.
+- e) Hacer público el repositorio después de la presentación.
+- f) Agregar al informe en Word una sección sobre la app.
+
+**Recomendación para la presentación:** abrir la app unos minutos antes y hacer una consulta de prueba (por ejemplo, entrar al Historial), porque Render se duerme tras 15 minutos sin visitas y la primera carga puede tardar un minuto o más.
+
 ## 1. Contexto
 
 Proyecto académico de Machine Learning de Julián Alberto Suárez Sánchez: predecir la probabilidad de impago (PD) de préstamos de LendingClub a 36 meses (datos 2007–2018). El modelo ya está entrenado, calibrado, evaluado y exportado desde el notebook `Scripts/Proyecto_Riesgo_Impago.ipynb`. **La app no entrena nada: solo usa los artefactos exportados.**
@@ -284,7 +304,7 @@ Ver sección 14.
 
 **Pruebas:** `tests/test_interfaz.py`, `tests/test_limpieza.py` y la del encabezado de red en `tests/test_acceso.py`.
 
-**Comprobar al publicar:** ver la sección 15.
+**Publicada** en https://riesgo-impago-lendingclub.onrender.com. Comprobado ahí: cookie, permisos, los 20 casos, *streaming* de ÁNGEL y que el bloqueo distinga visitantes y no se evite inventando la dirección de red. Falta ver la primera limpieza diaria.
 
 ## 13. Diseño visual
 
@@ -303,6 +323,7 @@ El diseño aprobado está en `App/docs/diseno/`:
 - **"Promedio" de la barra de PD:** PD media en prueba del modelo de cada modo (14,4 % con subgrado, 14,5 % sin subgrado). La marca va en su **posición real** sobre la escala de 0 % a 60 %, no en el centro.
 - **Nombre en inglés de cada campo:** debajo del nombre en español, más pequeño y en gris.
 - **Valores iniciales:** campos esenciales vacíos (la pantalla exige completarlos) y avanzados con su valor típico.
+- **Reintentos (decisión aprobada):** si una petición no recibe respuesta (corte de red), se repite hasta dos veces, al cabo de 1 y 3 segundos, al abrir una solicitud en ÁNGEL y en las consultas. **Nunca** al calcular la PD ni al enviar preguntas a ÁNGEL, porque podrían quedar repetidas. Si el servidor sí respondió con un error, las consultas se repiten una sola vez (con 401, ninguna) y abrir una solicitud no se repite, para no gastar intentos del bloqueo.
 - **Cuota estimada:** se pide a `/api/plan-pagos` al escribir monto y tasa; la fórmula no se repite en el navegador.
 
 **Diseño**
@@ -375,6 +396,4 @@ El diseño aprobado está en `App/docs/diseno/`:
 ## 15. Pendientes de decisión (preguntar antes de implementar)
 
 1. Cualquier cambio al formulario respecto al diseño.
-2. **En la Fase 6, al publicar:**
-   - Comprobar que el *streaming* de ÁNGEL y la cookie de la sesión funcionen a través de Render.
-   - Comprobar que el bloqueo distinga visitantes y que no se evite inventando `X-Forwarded-For` o `CF-Connecting-IP`.
+2. Los pendientes de "Estado actual", al inicio de este archivo.

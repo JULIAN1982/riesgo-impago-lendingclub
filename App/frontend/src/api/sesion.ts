@@ -1,5 +1,6 @@
 import { MutationCache, QueryCache, QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ErrorApi, conCuerpo, pedir, solicitar } from './cliente'
+import { esperaReintento, reintentarConsulta } from './reintentos'
 import type { RolDemo, Sesion } from './tipos'
 
 const CLAVE = ['sesion']
@@ -39,7 +40,7 @@ export function crearClienteConsultas(): QueryClient {
     queryCache: new QueryCache({ onError }),
     mutationCache: new MutationCache({ onError }),
     defaultOptions: {
-      queries: { retry: (fallos, error) => fallos < 1 && !(error instanceof ErrorApi && error.estado === 401) },
+      queries: { retry: reintentarConsulta, retryDelay: esperaReintento },
     },
   })
   return consultas
