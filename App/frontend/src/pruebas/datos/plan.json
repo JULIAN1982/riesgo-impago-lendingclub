@@ -1,0 +1,262 @@
+{
+ "monto": 12000.0,
+ "tasa": 11.5,
+ "plazo": 36,
+ "cuota": 395.71,
+ "total_intereses": 2245.63,
+ "total_pagado": 14245.63,
+ "cuotas": [
+  {
+   "numero": 1,
+   "pago": 395.71,
+   "interes": 115.0,
+   "abono_capital": 280.71,
+   "saldo": 11719.29
+  },
+  {
+   "numero": 2,
+   "pago": 395.71,
+   "interes": 112.31,
+   "abono_capital": 283.4,
+   "saldo": 11435.89
+  },
+  {
+   "numero": 3,
+   "pago": 395.71,
+   "interes": 109.59,
+   "abono_capital": 286.12,
+   "saldo": 11149.77
+  },
+  {
+   "numero": 4,
+   "pago": 395.71,
+   "interes": 106.85,
+   "abono_capital": 288.86,
+   "saldo": 10860.91
+  },
+  {
+   "numero": 5,
+   "pago": 395.71,
+   "interes": 104.08,
+   "abono_capital": 291.63,
+   "saldo": 10569.28
+  },
+  {
+   "numero": 6,
+   "pago": 395.71,
+   "interes": 101.29,
+   "abono_capital": 294.42,
+   "saldo": 10274.86
+  },
+  {
+   "numero": 7,
+   "pago": 395.71,
+   "interes": 98.47,
+   "abono_capital": 297.24,
+   "saldo": 9977.62
+  },
+  {
+   "numero": 8,
+   "pago": 395.71,
+   "interes": 95.62,
+   "abono_capital": 300.09,
+   "saldo": 9677.53
+  },
+  {
+   "numero": 9,
+   "pago": 395.71,
+   "interes": 92.74,
+   "abono_capital": 302.97,
+   "saldo": 9374.56
+  },
+  {
+   "numero": 10,
+   "pago": 395.71,
+   "interes": 89.84,
+   "abono_capital": 305.87,
+   "saldo": 9068.69
+  },
+  {
+   "numero": 11,
+   "pago": 395.71,
+   "interes": 86.91,
+   "abono_capital": 308.8,
+   "saldo": 8759.89
+  },
+  {
+   "numero": 12,
+   "pago": 395.71,
+   "interes": 83.95,
+   "abono_capital": 311.76,
+   "saldo": 8448.13
+  },
+  {
+   "numero": 13,
+   "pago": 395.71,
+   "interes": 80.96,
+   "abono_capital": 314.75,
+   "saldo": 8133.38
+  },
+  {
+   "numero": 14,
+   "pago": 395.71,
+   "interes": 77.94,
+   "abono_capital": 317.77,
+   "saldo": 7815.61
+  },
+  {
+   "numero": 15,
+   "pago": 395.71,
+   "interes": 74.9,
+   "abono_capital": 320.81,
+   "saldo": 7494.8
+  },
+  {
+   "numero": 16,
+   "pago": 395.71,
+   "interes": 71.83,
+   "abono_capital": 323.88,
+   "saldo": 7170.92
+  },
+  {
+   "numero": 17,
+   "pago": 395.71,
+   "interes": 68.72,
+   "abono_capital": 326.99,
+   "saldo": 6843.93
+  },
+  {
+   "numero": 18,
+   "pago": 395.71,
+   "interes": 65.59,
+   "abono_capital": 330.12,
+   "saldo": 6513.81
+  },
+  {
+   "numero": 19,
+   "pago": 395.71,
+   "interes": 62.42,
+   "abono_capital": 333.29,
+   "saldo": 6180.52
+  },
+  {
+   "numero": 20,
+   "pago": 395.71,
+   "interes": 59.23,
+   "abono_capital": 336.48,
+   "saldo": 5844.04
+  },
+  {
+   "numero": 21,
+   "pago": 395.71,
+   "interes": 56.01,
+   "abono_capital": 339.7,
+   "saldo": 5504.34
+  },
+  {
+   "numero": 22,
+   "pago": 395.71,
+   "interes": 52.75,
+   "abono_capital": 342.96,
+   "saldo": 5161.38
+  },
+  {
+   "numero": 23,
+   "pago": 395.71,
+   "interes": 49.46,
+   "abono_capital": 346.25,
+   "saldo": 4815.13
+  },
+  {
+   "numero": 24,
+   "pago": 395.71,
+   "interes": 46.14,
+   "abono_capital": 349.57,
+   "saldo": 4465.56
+  },
+  {
+   "numero": 25,
+   "pago": 395.71,
+   "interes": 42.79,
+   "abono_capital": 352.92,
+   "saldo": 4112.64
+  },
+  {
+   "numero": 26,
+   "pago": 395.71,
+   "interes": 39.41,
+   "abono_capital": 356.3,
+   "saldo": 3756.34
+  },
+  {
+   "numero": 27,
+   "pago": 395.71,
+   "interes": 36.0,
+   "abono_capital": 359.71,
+   "saldo": 3396.63
+  },
+  {
+   "numero": 28,
+   "pago": 395.71,
+   "interes": 32.55,
+   "abono_capital": 363.16,
+   "saldo": 3033.47
+  },
+  {
+   "numero": 29,
+   "pago": 395.71,
+   "interes": 29.07,
+   "abono_capital": 366.64,
+   "saldo": 2666.83
+  },
+  {
+   "numero": 30,
+   "pago": 395.71,
+   "interes": 25.56,
+   "abono_capital": 370.15,
+   "saldo": 2296.68
+  },
+  {
+   "numero": 31,
+   "pago": 395.71,
+   "interes": 22.01,
+   "abono_capital": 373.7,
+   "saldo": 1922.98
+  },
+  {
+   "numero": 32,
+   "pago": 395.71,
+   "interes": 18.43,
+   "abono_capital": 377.28,
+   "saldo": 1545.7
+  },
+  {
+   "numero": 33,
+   "pago": 395.71,
+   "interes": 14.81,
+   "abono_capital": 380.9,
+   "saldo": 1164.8
+  },
+  {
+   "numero": 34,
+   "pago": 395.71,
+   "interes": 11.16,
+   "abono_capital": 384.55,
+   "saldo": 780.25
+  },
+  {
+   "numero": 35,
+   "pago": 395.71,
+   "interes": 7.48,
+   "abono_capital": 388.23,
+   "saldo": 392.02
+  },
+  {
+   "numero": 36,
+   "pago": 395.78,
+   "interes": 3.76,
+   "abono_capital": 392.02,
+   "saldo": 0.0
+  }
+ ]
+}

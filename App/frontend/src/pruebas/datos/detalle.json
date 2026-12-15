@@ -1,0 +1,76 @@
+{
+ "id": 20,
+ "fecha": "2026-12-15T16:20:05.731346Z",
+ "cliente_identificacion": "TEST0019a",
+ "cliente_nombre": "María José Peña",
+ "autorizacion_datos": true,
+ "fecha_autorizacion": "2026-12-15T16:20:05.729587Z",
+ "modo": "cliente_lc",
+ "proposito": "Consolidación de deudas",
+ "monto": 35000,
+ "tasa": 16.55,
+ "cuota": 1240.02,
+ "pd": 0.291321334067172,
+ "banda": "E",
+ "grado": "D",
+ "grado_deducido": false,
+ "decision": "Revisar",
+ "ganancia_esperada": -0.001367723141629,
+ "version_modelo": "xgboost+platt · 2026-12-15",
+ "mensaje": "Tu solicitud está en revisión manual. Para que un analista la cierre falta:",
+ "aviso": null,
+ "requisitos": [
+  {
+   "id": 45,
+   "nombre": "Verificación de identidad",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T16:20:05.736024Z"
+  },
+  {
+   "id": 46,
+   "nombre": "Soporte de ingresos (certificado laboral o declaración de renta)",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T16:20:05.736030Z"
+  },
+  {
+   "id": 47,
+   "nombre": "Extractos bancarios de los últimos 3 meses",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T16:20:05.736033Z"
+  },
+  {
+   "id": 48,
+   "nombre": "Revisión del analista",
+   "estado": "en_espera",
+   "fecha_actualizacion": "2026-12-15T16:20:05.736034Z"
+  }
+ ],
+ "entrada": {
+  "sub_grade": "D2",
+  "purpose": "debt_consolidation",
+  "home_ownership": "RENT",
+  "annual_inc": 70000,
+  "dti": 27.43,
+  "fico_range_low": 695,
+  "fico_range_high": 699,
+  "inq_last_6mths": 0,
+  "acc_open_past_24mths": 4,
+  "revol_util": 62.8,
+  "revol_bal": 40676,
+  "bc_open_to_buy": 10391,
+  "bc_util": 78.1,
+  "percent_bc_gt_75": 33.3,
+  "total_acc": 28,
+  "num_actv_rev_tl": 9,
+  "num_tl_op_past_12m": 2,
+  "mort_acc": 0,
+  "mo_sin_old_il_acct": 132,
+  "mo_sin_rcnt_rev_tl_op": 9,
+  "mo_sin_rcnt_tl": 9,
+  "mths_since_recent_bc": 9,
+  "mths_since_recent_inq": 0,
+  "loan_amnt": 35000,
+  "int_rate": 16.55,
+  "installment": 1240.021030002389
+ }
+}

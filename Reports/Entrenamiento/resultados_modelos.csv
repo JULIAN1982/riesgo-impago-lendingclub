@@ -1,0 +1,9 @@
+modelo,familia,estrategia_desbalance,auc_train,auc_val,gini_val,ks_val,pr_auc_val,brier_val,logloss_val,pd_media_val,tasa_real_val,brecha_auc,n_trials,minutos,parametros,notas,fecha
+stacking,combinacion,ninguno (metamodelo),0.687243937327928,0.6963831180438385,0.3927662360876769,0.28515825172156767,0.2777307678198913,0.12050617455139191,0.3939123211770911,0.13640044231877727,0.15124596406987334,-0.009139180715910467,0.0,31.0,"{""modelos_base"": [""regresion_logistica"", ""xgboost"", ""lightgbm"", ""catboost""], ""C"": 1.0, ""pliegues"": 5}",auc_train = AUC del metamodelo sobre predicciones fuera de pliegue.,2026-12-14 17:28
+regresion_logistica,lineales,ninguno,,0.6909984682188093,0.38199693643761856,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+arbol_decision,arboles_ohe,ninguno,,0.6775573513440543,0.3551147026881085,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+random_forest,arboles_ohe,ninguno,,0.6922618741993836,0.38452374839876713,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+xgboost,arboles_ohe,pesos,,0.6961028997908482,0.3922057995816963,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+lightgbm,arboles_nativos,ninguno,,0.6962317525139239,0.39246350502784777,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+catboost,arboles_nativos,pesos,,0.696233666066466,0.39246733213293195,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50
+mlp,lineales,no registrada,,0.6910034416401064,0.3820068832802128,,,,,,,,,,,fila reconstruida desde pred_val (la brecha se calcula en la parte C),2026-12-14 17:50

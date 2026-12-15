@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-14 22:26:47",
+  "modelo_final": "xgboost",
+  "metodo_calibracion": "platt",
+  "costo_operativo": 0.06,
+  "margen_revision": 0.01,
+  "prestamos_prueba": 162236,
+  "n_bootstrap": 1000,
+  "reevaluaciones": []
+}

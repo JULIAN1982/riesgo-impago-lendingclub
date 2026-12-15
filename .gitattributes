@@ -1,0 +1,4 @@
+* text=auto
+*.joblib binary
+*.xlsx binary
+*.png binary

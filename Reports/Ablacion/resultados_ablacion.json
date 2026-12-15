@@ -1,0 +1,40 @@
+{
+  "variable_retirada": "sub_grade_num",
+  "modelo_base": "xgboost",
+  "modelo_ablacion": "xgboost_sin_subgrado",
+  "metricas_validacion": {
+    "con_subgrado": {
+      "AUC": 0.6960909192647629,
+      "Gini": 0.3921818385295257,
+      "KS": 0.286000258621111,
+      "PR-AUC": 0.27746650337872597,
+      "Brier": 0.12026857535481827,
+      "Log-loss": 0.39302943400084406,
+      "ECE": 0.0023925145537951535,
+      "PD media": 0.15124198935964717,
+      "Impago real": 0.15124596406987334
+    },
+    "sin_subgrado": {
+      "AUC": 0.6849089172135232,
+      "Gini": 0.3698178344270464,
+      "KS": 0.2687074912398283,
+      "PR-AUC": 0.2669664387887109,
+      "Brier": 0.12122190120814613,
+      "Log-loss": 0.396725756884055,
+      "ECE": 0.0038238841086120725,
+      "PD media": 0.15124338019915845,
+      "Impago real": 0.15124596406987334
+    }
+  },
+  "perdida_auc": 0.011182002051239648,
+  "ic95_diferencia_auc": [
+    -0.01275006022979718,
+    -0.009610710915668197
+  ],
+  "gini_conservado_pct": 94.29754213343166,
+  "spearman_pd_sin_subgrado_vs_subgrado": 0.6996878796605036,
+  "nivel_perdida": "Moderada",
+  "conclusion": "El subgrado aporta información adicional, pero el modelo sin él conserva un poder discriminante útil para solicitudes nuevas.",
+  "minutos_entrenamiento": 0.2,
+  "fecha": "2026-12-14 23:56"
+}

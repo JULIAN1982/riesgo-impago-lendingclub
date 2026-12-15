@@ -1,0 +1,178 @@
+{
+ "solicitud_id": 20,
+ "modo": "cliente_lc",
+ "version_modelo": "xgboost+platt · 2026-12-15",
+ "pd": 0.291321334067172,
+ "escala": "logit calibrado",
+ "base": -1.7442979521111541,
+ "contribuciones": [
+  {
+   "variable": "sub_grade",
+   "nombre_es": "Subgrado LendingClub",
+   "nombre_en": "LendingClub sub-grade",
+   "valor": "D2",
+   "contribucion": 0.42875439650783104
+  },
+  {
+   "variable": "installment_to_income",
+   "nombre_es": "Cuota / ingreso mensual",
+   "nombre_en": "Installment to monthly income",
+   "valor": 0.18520026139817627,
+   "contribucion": 0.22291948000254555
+  },
+  {
+   "variable": "dti",
+   "nombre_es": "Endeudamiento, DTI (%)",
+   "nombre_en": "Debt-to-income ratio, DTI (%)",
+   "valor": 27.43,
+   "contribucion": 0.13588390220891905
+  },
+  {
+   "variable": "mths_since_recent_inq",
+   "nombre_es": "Meses desde la última consulta al buró",
+   "nombre_en": "Months since most recent inquiry",
+   "valor": 0,
+   "contribucion": 0.10783317564784599
+  },
+  {
+   "variable": "home_ownership",
+   "nombre_es": "Tenencia de vivienda",
+   "nombre_en": "Home ownership",
+   "valor": "RENT",
+   "contribucion": 0.07420538040413535
+  },
+  {
+   "variable": "revol_bal",
+   "nombre_es": "Saldo en crédito rotativo (USD)",
+   "nombre_en": "Revolving credit balance (USD)",
+   "valor": 40676,
+   "contribucion": -0.07020878666048194
+  },
+  {
+   "variable": "annual_inc",
+   "nombre_es": "Ingreso anual (USD)",
+   "nombre_en": "Annual income (USD)",
+   "valor": 70000,
+   "contribucion": -0.06531102097204369
+  },
+  {
+   "variable": "revol_bal_to_income",
+   "nombre_es": "Saldo rotativo / ingreso anual",
+   "nombre_en": "Revolving balance to annual income",
+   "valor": 0.5810857142857143,
+   "contribucion": 0.053953602227416554
+  },
+  {
+   "variable": "bc_open_to_buy",
+   "nombre_es": "Cupo disponible en tarjetas (USD)",
+   "nombre_en": "Available bankcard credit (USD)",
+   "valor": 10391,
+   "contribucion": -0.053354405155305255
+  },
+  {
+   "variable": "num_actv_rev_tl",
+   "nombre_es": "Cuentas rotativas activas",
+   "nombre_en": "Active revolving accounts",
+   "valor": 9,
+   "contribucion": 0.04407480049810255
+  },
+  {
+   "variable": "mort_acc",
+   "nombre_es": "Créditos hipotecarios",
+   "nombre_en": "Mortgage accounts",
+   "valor": 0,
+   "contribucion": 0.03793471921370636
+  },
+  {
+   "variable": "mo_sin_rcnt_rev_tl_op",
+   "nombre_es": "Meses desde la última cuenta rotativa",
+   "nombre_en": "Months since most recent revolving account",
+   "valor": 9,
+   "contribucion": 0.030331657979544256
+  },
+  {
+   "variable": "inq_last_6mths",
+   "nombre_es": "Consultas al buró (últimos 6 meses)",
+   "nombre_en": "Credit inquiries (last 6 months)",
+   "valor": 0,
+   "contribucion": -0.028841017216254893
+  },
+  {
+   "variable": "bc_util",
+   "nombre_es": "Uso de tarjetas bancarias (%)",
+   "nombre_en": "Bankcard utilization (%)",
+   "valor": 78.1,
+   "contribucion": -0.02139725066859672
+  },
+  {
+   "variable": "mo_sin_old_il_acct",
+   "nombre_es": "Meses desde el crédito de cuotas más antiguo",
+   "nombre_en": "Months since oldest installment account",
+   "valor": 132,
+   "contribucion": -0.019922364688514535
+  },
+  {
+   "variable": "mths_since_recent_bc",
+   "nombre_es": "Meses desde la última tarjeta bancaria",
+   "nombre_en": "Months since most recent bankcard",
+   "valor": 9,
+   "contribucion": 0.01635175829936486
+  },
+  {
+   "variable": "acc_open_past_24mths",
+   "nombre_es": "Cuentas abiertas (últimos 24 meses)",
+   "nombre_en": "Accounts opened (last 24 months)",
+   "valor": 4,
+   "contribucion": -0.01623377021970747
+  },
+  {
+   "variable": "total_acc",
+   "nombre_es": "Total de cuentas de crédito",
+   "nombre_en": "Total credit accounts",
+   "valor": 28,
+   "contribucion": -0.01620056343883808
+  },
+  {
+   "variable": "fico",
+   "nombre_es": "Puntaje FICO",
+   "nombre_en": "FICO score",
+   "valor": 697.0,
+   "contribucion": 0.013956518778205071
+  },
+  {
+   "variable": "revol_util",
+   "nombre_es": "Uso del crédito rotativo (%)",
+   "nombre_en": "Revolving credit utilization (%)",
+   "valor": 62.8,
+   "contribucion": -0.00910260740934265
+  },
+  {
+   "variable": "mo_sin_rcnt_tl",
+   "nombre_es": "Meses desde la última cuenta abierta",
+   "nombre_en": "Months since most recent account opened",
+   "valor": 9,
+   "contribucion": -0.007189732310198915
+  },
+  {
+   "variable": "purpose",
+   "nombre_es": "Propósito del crédito",
+   "nombre_en": "Loan purpose",
+   "valor": "debt_consolidation",
+   "contribucion": -0.0054919153204021735
+  },
+  {
+   "variable": "percent_bc_gt_75",
+   "nombre_es": "% de tarjetas con uso > 75 %",
+   "nombre_en": "% of bankcards over 75% utilization",
+   "valor": 33.3,
+   "contribucion": 0.0020117272040111153
+  },
+  {
+   "variable": "num_tl_op_past_12m",
+   "nombre_es": "Cuentas abiertas (últimos 12 meses)",
+   "nombre_en": "Accounts opened (last 12 months)",
+   "valor": 2,
+   "contribucion": 0.00036564257544111106
+  }
+ ]
+}

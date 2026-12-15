@@ -1,0 +1,196 @@
+{
+  "aplicar_sobre": "valores winsorizados",
+  "variables": {
+    "loan_amnt": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2436013178442055
+    },
+    "funded_amnt": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.24292585835453953
+    },
+    "int_rate": {
+      "metodo": "none"
+    },
+    "installment": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2262857364412678
+    },
+    "annual_inc": {
+      "metodo": "log-log",
+      "lambda": null
+    },
+    "dti": {
+      "metodo": "none"
+    },
+    "delinq_2yrs": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -6.189731714345452
+    },
+    "fico_range_low": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -4.672155358087927
+    },
+    "fico_range_high": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -4.867100316320523
+    },
+    "open_acc": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.14568405637695392
+    },
+    "pub_rec": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -9.648693966531662
+    },
+    "revol_bal": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2406418013280215
+    },
+    "revol_util": {
+      "metodo": "none"
+    },
+    "total_acc": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.32809828734180896
+    },
+    "tot_coll_amt": {
+      "metodo": "log-log",
+      "lambda": null
+    },
+    "tot_cur_bal": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.09079611698153897
+    },
+    "total_rev_hi_lim": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.04384265146895996
+    },
+    "acc_open_past_24mths": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.4338497689093432
+    },
+    "avg_cur_bal": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "bc_open_to_buy": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.1971031427548123
+    },
+    "bc_util": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 1.3324536998062722
+    },
+    "delinq_amnt": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -71.21432306640637
+    },
+    "mo_sin_old_il_acct": {
+      "metodo": "none"
+    },
+    "mo_sin_old_rev_tl_op": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.24780338747175018
+    },
+    "mo_sin_rcnt_rev_tl_op": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "mo_sin_rcnt_tl": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "mort_acc": {
+      "metodo": "log-log",
+      "lambda": null
+    },
+    "mths_since_recent_bc": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "mths_since_recent_inq": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.3190129286745653
+    },
+    "num_accts_ever_120_pd": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -5.156317400426769
+    },
+    "num_actv_bc_tl": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2675792013146274
+    },
+    "num_actv_rev_tl": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.16223210970052382
+    },
+    "num_bc_sats": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.10708349441728574
+    },
+    "num_bc_tl": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2778023076265861
+    },
+    "num_il_tl": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.17961091667348222
+    },
+    "num_op_rev_tl": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "num_rev_accts": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.18298156427598156
+    },
+    "num_rev_tl_bal_gt_0": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.16295928177308838
+    },
+    "num_sats": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.1142408885143248
+    },
+    "num_tl_90g_dpd_24m": {
+      "metodo": "Yeo-Johnson",
+      "lambda": -26.266051501924522
+    },
+    "num_tl_op_past_12m": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.40442548217654195
+    },
+    "pct_tl_nvr_dlq": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 14.150329682237967
+    },
+    "percent_bc_gt_75": {
+      "metodo": "none"
+    },
+    "tax_liens": {
+      "metodo": "log1p",
+      "lambda": null
+    },
+    "tot_hi_cred_lim": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.0748053029226107
+    },
+    "total_bal_ex_mort": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.15286822495596292
+    },
+    "total_bc_limit": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.21268191886861507
+    },
+    "total_il_high_credit_limit": {
+      "metodo": "sqrt",
+      "lambda": null
+    },
+    "credit_history_months": {
+      "metodo": "Yeo-Johnson",
+      "lambda": 0.2147797176761563
+    }
+  }
+}

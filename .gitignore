@@ -1,0 +1,50 @@
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+
+# Datos de LendingClub: se descargan de Kaggle (ver README)
+/Datasets/
+
+# Salidas del notebook: modelos entrenados y datos por préstamo
+/Modelos/
+*.parquet
+
+# Borradores del notebook
+/Models/
+
+# Trae textos libres de prestatarios, algunos con correos electrónicos
+/Reports/Seleccion Variables/Correlación Selección Variables.xlsx
+
+# Traen textos de prestatarios (cargo, título o descripción del préstamo)
+/Reports/Diagnostico/Diagnostico accepted.xlsx
+/Reports/Diagnostico/Diagnostico accepted V2.xlsx
+/Reports/Diagnostico/Diagnostico base modelo imputado.xlsx
+/Reports/Diagnostico/Diagnostico rejected.xlsx
+/Scripts/Proyecto_Riesgo_Impago.ipynb
+
+# Documentos de trabajo
+*.docx
+~$*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Bases locales, registros y editores
+*.db
+*.sqlite*
+*.log
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

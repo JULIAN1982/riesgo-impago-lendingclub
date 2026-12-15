@@ -1,0 +1,48 @@
+{
+ "id": 1,
+ "fecha": "2026-12-15T15:43:50.074978Z",
+ "cliente_identificacion": "PRUEBA19",
+ "cliente_nombre": "Cliente de prueba 19",
+ "autorizacion_datos": true,
+ "fecha_autorizacion": "2026-12-15T15:43:50.066910Z",
+ "modo": "cliente_lc",
+ "proposito": "Consolidación de deudas",
+ "monto": 7525,
+ "tasa": 19.99,
+ "cuota": 279.62,
+ "pd": 0.3158510386961292,
+ "banda": "E",
+ "grado": "E",
+ "grado_deducido": false,
+ "decision": "Revisar",
+ "ganancia_esperada": 0.007272277588013548,
+ "version_modelo": "xgboost+platt · 2026-12-15",
+ "mensaje": "Tu solicitud está en revisión manual. Para que un analista la cierre falta:",
+ "aviso": null,
+ "requisitos": [
+  {
+   "id": 1,
+   "nombre": "Verificación de identidad",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T15:43:50.076724Z"
+  },
+  {
+   "id": 2,
+   "nombre": "Soporte de ingresos (certificado laboral o declaración de renta)",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T15:43:50.076728Z"
+  },
+  {
+   "id": 3,
+   "nombre": "Extractos bancarios de los últimos 3 meses",
+   "estado": "pendiente",
+   "fecha_actualizacion": "2026-12-15T15:43:50.076729Z"
+  },
+  {
+   "id": 4,
+   "nombre": "Revisión del analista",
+   "estado": "en_espera",
+   "fecha_actualizacion": "2026-12-15T15:43:50.076730Z"
+  }
+ ]
+}

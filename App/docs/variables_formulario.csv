@@ -1,0 +1,30 @@
+Sección,Campo en pantalla (español),Campo en pantalla (inglés),Variable,Origen,Control sugerido,Rango (P1–P99),Por defecto,Modo,Notas
+0. Tipo de evaluación,Tipo de evaluación,Evaluation type,—,Entrada,Tabs,Cliente LendingClub / Solicitud nueva,Cliente LendingClub,Ambos,Cliente LendingClub usa el modelo con subgrado; Solicitud nueva usa el modelo sin subgrado
+1. Datos del crédito,Monto solicitado (USD),Loan amount (USD),loan_amnt,Entrada (no es variable del modelo),Input numérico,1.000 – 35.000,10000,Ambos,Solo para calcular la cuota a 36 meses
+1. Datos del crédito,Tasa de interés anual (%),Annual interest rate (%),int_rate,Entrada (no es variable del modelo),Input / Slider,"6,03 – 22,9",12.49,Ambos,Para la cuota y la economía de la política (grado)
+1. Datos del crédito,Plazo,Term,—,Fijo,Texto fijo,36 meses,36,Ambos,El modelo solo aplica a préstamos a 36 meses
+1. Datos del crédito,Subgrado LendingClub,LendingClub sub-grade,sub_grade,Entrada,Select A1 … G5,A1 – G5,Obligatorio,Solo cliente LendingClub,Se envía como texto (A1…G5); el pipeline lo convierte a sub_grade_num
+1. Datos del crédito,Propósito del crédito,Loan purpose,purpose,Entrada,Select,14 opciones (opciones_categoricas.csv),debt_consolidation,Ambos,Se envía el código en inglés; el pipeline asigna el grupo internamente
+2. Ingresos y capacidad de pago,Ingreso anual (USD),Annual income (USD),annual_inc,Entrada,Input numérico,17.464 – 240.000,60000,Ambos,
+2. Ingresos y capacidad de pago,"Endeudamiento, DTI (%)","Debt-to-income ratio, DTI (%)",dti,Entrada,Slider,"1,57 – 34,51",16.36,Ambos,
+2. Ingresos y capacidad de pago,Tenencia de vivienda,Home ownership,home_ownership,Entrada,Select,4 opciones (opciones_categoricas.csv),RENT,Ambos,Se envía el código en inglés; el pipeline asigna el grupo internamente
+2. Ingresos y capacidad de pago,Cuota mensual estimada,Estimated monthly installment,installment,Calculada,Solo lectura,—,—,Ambos,Cuota a 36 meses con el monto y la tasa (calcular_cuota); se envía al pipeline
+2. Ingresos y capacidad de pago,Cuota / ingreso mensual,Installment to monthly income,installment_to_income,Calculada,Solo lectura,—,—,Ambos,Cuota ÷ (ingreso anual / 12). Solo informativo: el pipeline la recalcula
+3. Perfil crediticio esencial,Puntaje FICO,FICO score,fico_range_low / fico_range_high,Entrada,Slider,Hasta 797,692,Ambos,Se envía fico_range_low = FICO − 2 y fico_range_high = FICO + 2 (rangos de 4 puntos de LendingClub)
+3. Perfil crediticio esencial,Consultas al buró (últimos 6 meses),Credit inquiries (last 6 months),inq_last_6mths,Entrada,Input entero,0 o más,0,Ambos,
+3. Perfil crediticio esencial,Cuentas abiertas (últimos 24 meses),Accounts opened (last 24 months),acc_open_past_24mths,Entrada,Input entero,0 – 12,4,Ambos,
+3. Perfil crediticio esencial,Uso del crédito rotativo (%),Revolving credit utilization (%),revol_util,Entrada,Slider,"1,6 – 97,7",56.1,Ambos,
+3. Perfil crediticio esencial,Saldo en crédito rotativo (USD),Revolving credit balance (USD),revol_bal,Entrada,Input numérico,218 – 78.150,10641,Ambos,
+3. Perfil crediticio esencial,Cupo disponible en tarjetas (USD),Available bankcard credit (USD),bc_open_to_buy,Entrada,Input numérico,0 – 63.137,3497,Ambos,
+4. Datos de buró avanzados,Uso de tarjetas bancarias (%),Bankcard utilization (%),bc_util,Entrada,Slider,"0,7 – 100,9",69,Ambos,"Sección avanzada, cerrada por defecto"
+4. Datos de buró avanzados,% de tarjetas con uso > 75 %,% of bankcards over 75% utilization,percent_bc_gt_75,Entrada,Slider,0 – 100,50,Ambos,
+4. Datos de buró avanzados,Total de cuentas de crédito,Total credit accounts,total_acc,Entrada,Input entero,5 – 59,23,Ambos,
+4. Datos de buró avanzados,Cuentas rotativas activas,Active revolving accounts,num_actv_rev_tl,Entrada,Input entero,1 – 15,5,Ambos,
+4. Datos de buró avanzados,Cuentas abiertas (últimos 12 meses),Accounts opened (last 12 months),num_tl_op_past_12m,Entrada,Input entero,0 – 6,2,Ambos,
+4. Datos de buró avanzados,Créditos hipotecarios,Mortgage accounts,mort_acc,Entrada,Input entero,0 – 8,1,Ambos,
+4. Datos de buró avanzados,Meses desde el crédito de cuotas más antiguo,Months since oldest installment account,mo_sin_old_il_acct,Entrada,Input entero,12 – 264,128,Ambos,
+4. Datos de buró avanzados,Meses desde la última cuenta rotativa,Months since most recent revolving account,mo_sin_rcnt_rev_tl_op,Entrada,Input entero,0 – 77,8,Ambos,
+4. Datos de buró avanzados,Meses desde la última cuenta abierta,Months since most recent account opened,mo_sin_rcnt_tl,Entrada,Input entero,0 – 45,6,Ambos,
+4. Datos de buró avanzados,Meses desde la última tarjeta bancaria,Months since most recent bankcard,mths_since_recent_bc,Entrada,Input entero,1 – 129,14,Ambos,
+4. Datos de buró avanzados,Meses desde la última consulta al buró,Months since most recent inquiry,mths_since_recent_inq,Entrada,Input entero,0 – 23,6,Ambos,Se deshabilita si se marca el campo siguiente
+4. Datos de buró avanzados,No tiene consultas registradas,No inquiries on record,(sin variable propia),Entrada,Checkbox,Sí / No,No,Ambos,"Si se marca, mths_since_recent_inq se envía vacío (null); el pipeline crea el indicador de faltante"

@@ -1,0 +1,129 @@
+{
+  "fecha": "2026-12-15 08:39",
+  "python": "3.13.5",
+  "versiones": {
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.1",
+    "pandas": "3.1.2",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "pyarrow": "19.0.0"
+  },
+  "modulo_clases": "preprocesamiento_pd (debe importarse con este nombre exacto antes de joblib.load)",
+  "plazo_meses": 36,
+  "entradas": [
+    "annual_inc",
+    "dti",
+    "inq_last_6mths",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "acc_open_past_24mths",
+    "bc_open_to_buy",
+    "bc_util",
+    "mo_sin_old_il_acct",
+    "mo_sin_rcnt_rev_tl_op",
+    "mo_sin_rcnt_tl",
+    "mort_acc",
+    "mths_since_recent_bc",
+    "mths_since_recent_inq",
+    "num_actv_rev_tl",
+    "num_tl_op_past_12m",
+    "percent_bc_gt_75",
+    "installment",
+    "fico_range_low",
+    "fico_range_high",
+    "sub_grade",
+    "home_ownership",
+    "purpose",
+    "loan_amnt",
+    "int_rate"
+  ],
+  "entradas_numericas": [
+    "annual_inc",
+    "dti",
+    "inq_last_6mths",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "acc_open_past_24mths",
+    "bc_open_to_buy",
+    "bc_util",
+    "mo_sin_old_il_acct",
+    "mo_sin_rcnt_rev_tl_op",
+    "mo_sin_rcnt_tl",
+    "mort_acc",
+    "mths_since_recent_bc",
+    "mths_since_recent_inq",
+    "num_actv_rev_tl",
+    "num_tl_op_past_12m",
+    "percent_bc_gt_75",
+    "installment",
+    "fico_range_low",
+    "fico_range_high"
+  ],
+  "entradas_texto": [
+    "sub_grade",
+    "home_ownership",
+    "purpose"
+  ],
+  "entradas_opcionales": {
+    "loan_amnt, int_rate": "si no llega installment, se calcula con calcular_cuota (36 meses)"
+  },
+  "modos": {
+    "con_subgrado": {
+      "archivo": "pipeline_pd_con_subgrado.joblib",
+      "uso": "Cliente LendingClub",
+      "modelo": "xgboost",
+      "calibracion": "platt",
+      "metricas_validacion_oof": {
+        "AUC": 0.6960909192647629,
+        "Brier": 0.12026857535481827,
+        "Log-loss": 0.39302943400084406,
+        "ECE": 0.0023925145537951565,
+        "PD media": 0.15124198935964717,
+        "Tasa real": 0.15124596406987334
+      }
+    },
+    "sin_subgrado": {
+      "archivo": "pipeline_pd_sin_subgrado.joblib",
+      "uso": "Solicitud nueva",
+      "modelo": "xgboost_sin_subgrado",
+      "calibracion": "platt",
+      "metricas_validacion_oof": {
+        "AUC": 0.6849089172135232,
+        "Gini": 0.3698178344270464,
+        "KS": 0.2687074912398283,
+        "PR-AUC": 0.2669664387887109,
+        "Brier": 0.12122190120814613,
+        "Log-loss": 0.396725756884055,
+        "ECE": 0.0038238841086120725,
+        "PD media": 0.15124338019915845,
+        "Impago real": 0.15124596406987334
+      },
+      "pendiente": "la política necesita el grado (G y L); definir cómo obtenerlo en una solicitud nueva"
+    }
+  },
+  "verificacion_prueba": [
+    {
+      "pipeline": "con_subgrado",
+      "prestamos": 162236,
+      "dif_maxima": 0.0,
+      "dif_media": 0.0,
+      "pd_media_app_%": 14.353083517435444,
+      "pd_media_ref_%": 14.353083517435444,
+      "coincide": true
+    },
+    {
+      "pipeline": "sin_subgrado",
+      "prestamos": 162236,
+      "dif_maxima": 0.0,
+      "dif_media": 0.0,
+      "pd_media_app_%": 14.474112740170753,
+      "pd_media_ref_%": 14.474112740170753,
+      "coincide": true
+    }
+  ],
+  "casos_control": 20
+}

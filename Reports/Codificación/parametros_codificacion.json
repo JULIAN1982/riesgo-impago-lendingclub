@@ -1,0 +1,330 @@
+{
+  "version_sklearn": "1.6.1",
+  "columnas_entrada": {
+    "lineales": [
+      "annual_inc_TRANSF",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal_TRANSF",
+      "revol_util",
+      "total_acc_TRANSF",
+      "acc_open_past_24mths_TRANSF",
+      "bc_open_to_buy_TRANSF",
+      "bc_util_TRANSF",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op_TRANSF",
+      "mo_sin_rcnt_tl_TRANSF",
+      "mort_acc_TRANSF",
+      "mths_since_recent_bc_TRANSF",
+      "mths_since_recent_inq_TRANSF",
+      "num_actv_rev_tl_TRANSF",
+      "num_tl_op_past_12m_TRANSF",
+      "percent_bc_gt_75",
+      "mths_since_recent_inq_missing",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID",
+      "purpose_CHAID"
+    ],
+    "arboles_ohe": [
+      "annual_inc",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "acc_open_past_24mths",
+      "bc_open_to_buy",
+      "bc_util",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_inq",
+      "num_actv_rev_tl",
+      "num_tl_op_past_12m",
+      "percent_bc_gt_75",
+      "mths_since_recent_inq_missing",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID",
+      "purpose_CHAID"
+    ],
+    "arboles_nativos": [
+      "annual_inc",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "acc_open_past_24mths",
+      "bc_open_to_buy",
+      "bc_util",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_inq",
+      "num_actv_rev_tl",
+      "num_tl_op_past_12m",
+      "percent_bc_gt_75",
+      "mths_since_recent_inq_missing",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID",
+      "purpose_CHAID"
+    ]
+  },
+  "columnas_salida": {
+    "lineales": [
+      "annual_inc_TRANSF",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal_TRANSF",
+      "revol_util",
+      "total_acc_TRANSF",
+      "acc_open_past_24mths_TRANSF",
+      "bc_open_to_buy_TRANSF",
+      "bc_util_TRANSF",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op_TRANSF",
+      "mo_sin_rcnt_tl_TRANSF",
+      "mort_acc_TRANSF",
+      "mths_since_recent_bc_TRANSF",
+      "mths_since_recent_inq_TRANSF",
+      "num_actv_rev_tl_TRANSF",
+      "num_tl_op_past_12m_TRANSF",
+      "percent_bc_gt_75",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "mths_since_recent_inq_missing",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID_G2",
+      "home_ownership_CHAID_G3",
+      "purpose_CHAID_G2",
+      "purpose_CHAID_G3",
+      "purpose_CHAID_G4",
+      "purpose_CHAID_G5"
+    ],
+    "arboles_ohe": [
+      "annual_inc",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "acc_open_past_24mths",
+      "bc_open_to_buy",
+      "bc_util",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_inq",
+      "num_actv_rev_tl",
+      "num_tl_op_past_12m",
+      "percent_bc_gt_75",
+      "mths_since_recent_inq_missing",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID_G1",
+      "home_ownership_CHAID_G2",
+      "home_ownership_CHAID_G3",
+      "purpose_CHAID_G1",
+      "purpose_CHAID_G2",
+      "purpose_CHAID_G3",
+      "purpose_CHAID_G4",
+      "purpose_CHAID_G5"
+    ],
+    "arboles_nativos": [
+      "annual_inc",
+      "dti",
+      "inq_last_6mths",
+      "revol_bal",
+      "revol_util",
+      "total_acc",
+      "acc_open_past_24mths",
+      "bc_open_to_buy",
+      "bc_util",
+      "mo_sin_old_il_acct",
+      "mo_sin_rcnt_rev_tl_op",
+      "mo_sin_rcnt_tl",
+      "mort_acc",
+      "mths_since_recent_bc",
+      "mths_since_recent_inq",
+      "num_actv_rev_tl",
+      "num_tl_op_past_12m",
+      "percent_bc_gt_75",
+      "mths_since_recent_inq_missing",
+      "installment_to_income",
+      "revol_bal_to_income",
+      "fico_mean",
+      "sub_grade_num",
+      "inq_last_6mths_gt0",
+      "home_ownership_CHAID",
+      "purpose_CHAID"
+    ]
+  },
+  "categoricas_nativas": [
+    "home_ownership_CHAID",
+    "purpose_CHAID"
+  ],
+  "orden_grupos_chaid": {
+    "home_ownership_CHAID": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "purpose_CHAID": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5"
+    ]
+  },
+  "grupo_referencia_lineales": {
+    "home_ownership_CHAID": "G1",
+    "purpose_CHAID": "G1"
+  },
+  "numericas_lineales_escaladas": [
+    "annual_inc_TRANSF",
+    "dti",
+    "inq_last_6mths",
+    "revol_bal_TRANSF",
+    "revol_util",
+    "total_acc_TRANSF",
+    "acc_open_past_24mths_TRANSF",
+    "bc_open_to_buy_TRANSF",
+    "bc_util_TRANSF",
+    "mo_sin_old_il_acct",
+    "mo_sin_rcnt_rev_tl_op_TRANSF",
+    "mo_sin_rcnt_tl_TRANSF",
+    "mort_acc_TRANSF",
+    "mths_since_recent_bc_TRANSF",
+    "mths_since_recent_inq_TRANSF",
+    "num_actv_rev_tl_TRANSF",
+    "num_tl_op_past_12m_TRANSF",
+    "percent_bc_gt_75",
+    "installment_to_income",
+    "revol_bal_to_income",
+    "fico_mean",
+    "sub_grade_num"
+  ],
+  "numericas_lineales_binarias": [
+    "mths_since_recent_inq_missing",
+    "inq_last_6mths_gt0"
+  ],
+  "escalamiento": {
+    "annual_inc_TRANSF": {
+      "media": 2.485111881261605,
+      "desviacion": 0.043322179196928386
+    },
+    "dti": {
+      "media": 16.782266138193698,
+      "desviacion": 7.792730748855577
+    },
+    "inq_last_6mths": {
+      "media": 0.7742655517079015,
+      "desviacion": 1.0255125511960537
+    },
+    "revol_bal_TRANSF": {
+      "media": 34.72508071623663,
+      "desviacion": 8.46878871943076
+    },
+    "revol_util": {
+      "media": 54.95156756805083,
+      "desviacion": 23.716980918103474
+    },
+    "total_acc_TRANSF": {
+      "media": 5.552954650537343,
+      "desviacion": 1.305757733340357
+    },
+    "acc_open_past_24mths_TRANSF": {
+      "media": 2.2245868483985807,
+      "desviacion": 1.0085200261142546
+    },
+    "bc_open_to_buy_TRANSF": {
+      "media": 20.441745977160057,
+      "desviacion": 7.683631526782856
+    },
+    "bc_util_TRANSF": {
+      "media": 205.7232308947472,
+      "desviacion": 94.55894117155039
+    },
+    "mo_sin_old_il_acct": {
+      "media": 124.95470529684883,
+      "desviacion": 45.2547155470866
+    },
+    "mo_sin_rcnt_rev_tl_op_TRANSF": {
+      "media": 2.2154142338186587,
+      "desviacion": 0.8523804668429759
+    },
+    "mo_sin_rcnt_tl_TRANSF": {
+      "media": 1.9277551456917532,
+      "desviacion": 0.710784329504025
+    },
+    "mort_acc_TRANSF": {
+      "media": 0.45870509850586005,
+      "desviacion": 0.4005223804742616
+    },
+    "mths_since_recent_bc_TRANSF": {
+      "media": 2.7215553192840467,
+      "desviacion": 0.9638799775550262
+    },
+    "mths_since_recent_inq_TRANSF": {
+      "media": 2.585121711961876,
+      "desviacion": 1.3403730468131134
+    },
+    "num_actv_rev_tl_TRANSF": {
+      "media": 2.1010117276588423,
+      "desviacion": 0.5385073427782409
+    },
+    "num_tl_op_past_12m_TRANSF": {
+      "media": 1.2274775162526084,
+      "desviacion": 0.7328677213384087
+    },
+    "percent_bc_gt_75": {
+      "media": 50.549758670632194,
+      "desviacion": 32.86458352314044
+    },
+    "installment_to_income": {
+      "media": 0.0785722788962989,
+      "desviacion": 0.04185256343759972
+    },
+    "revol_bal_to_income": {
+      "media": 0.21852202735282603,
+      "desviacion": 0.15443809320808713
+    },
+    "fico_mean": {
+      "media": 698.2053206897168,
+      "desviacion": 30.8602127171593
+    },
+    "sub_grade_num": {
+      "media": 10.145939003093355,
+      "desviacion": 5.548708180012193
+    }
+  },
+  "modelos_por_familia": {
+    "lineales": "Regresión logística, MLP (y metamodelo del Stacking)",
+    "arboles_ohe": "Árbol de decisión, Random Forest, XGBoost",
+    "arboles_nativos": "LightGBM, CatBoost"
+  }
+}

@@ -1,0 +1,19 @@
+Variable,En pantalla (español),En pantalla (inglés),Valor
+purpose,Tarjeta de crédito,Credit card,credit_card
+purpose,Vehículo,Car,car
+purpose,Mejoras del hogar,Home improvement,home_improvement
+purpose,Compra importante,Major purchase,major_purchase
+purpose,Boda,Wedding,wedding
+purpose,Consolidación de deudas,Debt consolidation,debt_consolidation
+purpose,Compra de vivienda,House purchase,house
+purpose,Gastos médicos,Medical expenses,medical
+purpose,Vacaciones,Vacation,vacation
+purpose,Educación,Education,educational
+purpose,Energía renovable,Renewable energy,renewable_energy
+purpose,Otro,Other,other
+purpose,Mudanza,Moving,moving
+purpose,Pequeña empresa,Small business,small_business
+home_ownership,Hipoteca,Mortgage,MORTGAGE
+home_ownership,Propia,Own,OWN
+home_ownership,Arriendo,Rent,RENT
+home_ownership,Otra,Other,OTHER

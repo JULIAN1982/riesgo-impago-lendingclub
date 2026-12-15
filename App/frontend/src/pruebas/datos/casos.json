@@ -1,0 +1,72 @@
+[
+ {
+  "id": "CTRL-01",
+  "cliente": {
+   "identificacion": "PRUEBA01",
+   "nombre": "Cliente de prueba 01",
+   "autorizacion_datos": true
+  },
+  "monto": 28000.0,
+  "tasa": 6.89,
+  "datos": {
+   "annual_inc": 70000.0,
+   "dti": 9.94,
+   "inq_last_6mths": 0.0,
+   "revol_bal": 30819.0,
+   "revol_util": 40.7,
+   "total_acc": 42.0,
+   "acc_open_past_24mths": 2.0,
+   "bc_open_to_buy": 22807.0,
+   "bc_util": 54.7,
+   "mo_sin_old_il_acct": 123.0,
+   "mo_sin_rcnt_rev_tl_op": 10.0,
+   "mo_sin_rcnt_tl": 10.0,
+   "mort_acc": 6.0,
+   "mths_since_recent_bc": 38.0,
+   "mths_since_recent_inq": null,
+   "num_actv_rev_tl": 11.0,
+   "num_tl_op_past_12m": 2.0,
+   "percent_bc_gt_75": 33.3,
+   "fico_range_low": 690.0,
+   "fico_range_high": 694.0,
+   "sub_grade": "A3",
+   "home_ownership": "MORTGAGE",
+   "purpose": "debt_consolidation"
+  }
+ },
+ {
+  "id": "CTRL-19",
+  "cliente": {
+   "identificacion": "PRUEBA19",
+   "nombre": "Cliente de prueba 19",
+   "autorizacion_datos": true
+  },
+  "monto": 7525.0,
+  "tasa": 19.99,
+  "datos": {
+   "annual_inc": 50000.0,
+   "dti": 20.88,
+   "inq_last_6mths": 1.0,
+   "revol_bal": 1675.0,
+   "revol_util": 42.9,
+   "total_acc": 16.0,
+   "acc_open_past_24mths": 2.0,
+   "bc_open_to_buy": 91.0,
+   "bc_util": 88.6,
+   "mo_sin_old_il_acct": 208.0,
+   "mo_sin_rcnt_rev_tl_op": 32.0,
+   "mo_sin_rcnt_tl": 2.0,
+   "mort_acc": 3.0,
+   "mths_since_recent_bc": 40.0,
+   "mths_since_recent_inq": 0.0,
+   "num_actv_rev_tl": 3.0,
+   "num_tl_op_past_12m": 1.0,
+   "percent_bc_gt_75": 100.0,
+   "fico_range_low": 660.0,
+   "fico_range_high": 664.0,
+   "sub_grade": "E4",
+   "home_ownership": "RENT",
+   "purpose": "debt_consolidation"
+  }
+ }
+]

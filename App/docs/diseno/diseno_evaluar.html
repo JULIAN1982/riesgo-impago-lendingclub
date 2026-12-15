@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación de solicitud</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f4f5}
+a{color:#2563eb}a:hover{color:#1d4ed8}
+input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #18181b; background: #f4f4f5">
+  <header style="background: #ffffff; border-bottom: 1px solid #e4e4e7">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 32px; height: 32px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+        </div>
+        <div>
+          <div style="font-weight: 600; font-size: 15px">Riesgo de impago · PD</div>
+          <div style="font-size: 12px; color: #52525b">LendingClub · préstamos a 36 meses</div>
+        </div>
+      </div>
+      <nav aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap">
+        <a href="#" style="padding: 8px 14px; border-radius: 6px; background: #f4f4f5; color: #18181b; text-decoration: none; font-size: 14px; font-weight: 500">Evaluar</a>
+        <a href="Historial.dc.html" style="padding: 8px 14px; border-radius: 6px; color: #52525b; text-decoration: none; font-size: 14px">Historial</a>
+        <a href="Agente.dc.html" style="padding: 8px 14px; border-radius: 6px; color: #52525b; text-decoration: none; font-size: 14px">Agente</a>
+        <a href="#" style="padding: 8px 14px; border-radius: 6px; color: #52525b; text-decoration: none; font-size: 14px">Acerca del modelo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700">Evaluar solicitud de crédito</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #52525b">Ingresa los datos del solicitante para estimar su probabilidad de impago y la decisión sugerida.</p>
+      </div>
+      <div role="tablist" aria-label="Tipo de evaluación" style="display: inline-flex; padding: 4px; background: #e4e4e7; border-radius: 8px; gap: 4px">
+        <button role="tab" aria-selected="true" style="border: 0; padding: 8px 14px; border-radius: 6px; background: #ffffff; font-size: 14px; font-weight: 500; color: #18181b; box-shadow: 0 1px 2px rgba(0,0,0,.08); min-height: 36px">Cliente LendingClub</button>
+        <button role="tab" aria-selected="false" style="border: 0; padding: 8px 14px; border-radius: 6px; background: transparent; font-size: 14px; color: #3f3f46; min-height: 36px">Solicitud nueva</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-label="Formulario" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+        <div style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">1. Datos del crédito</h2>
+          <p style="margin: 0 0 16px; font-size: 13px; color: #52525b">Plazo fijo: 36 meses</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Monto solicitado (USD)
+              <input value="12.000" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Tasa de interés anual (%)
+              <input value="11,5" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Subgrado LendingClub
+              <select style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #ffffff"><option>B4</option></select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Propósito del crédito
+              <select style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #ffffff"><option>Consolidación de deudas</option></select>
+            </label>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 16px; font-size: 16px; font-weight: 600">2. Ingresos y capacidad de pago</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Ingreso anual (USD)
+              <input value="34.600" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Endeudamiento, DTI (%)
+              <input value="21,4" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Tenencia de vivienda
+              <select style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #ffffff"><option>Hipoteca</option></select>
+            </label>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 200px; background: #f4f4f5; border-radius: 8px; padding: 10px 14px">
+              <div style="font-size: 12px; color: #52525b">Cuota mensual estimada</div>
+              <div style="font-size: 18px; font-weight: 600">$395,71</div>
+            </div>
+            <div style="flex: 1 1 200px; background: #f4f4f5; border-radius: 8px; padding: 10px 14px">
+              <div style="font-size: 12px; color: #52525b">Cuota / ingreso mensual</div>
+              <div style="font-size: 18px; font-weight: 600">13,7 %</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 16px; font-size: 16px; font-weight: 600">3. Perfil crediticio</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Puntaje FICO
+              <input value="702" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Consultas al buró (6 meses)
+              <input value="1" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Cuentas abiertas (24 meses)
+              <input value="3" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Uso del crédito rotativo (%)
+              <input value="58,2" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Saldo rotativo (USD)
+              <input value="9.850" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Cupo disponible en tarjetas (USD)
+              <input value="2.400" style="height: 40px; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0 12px; font-size: 14px">
+            </label>
+          </div>
+          <button aria-expanded="false" style="margin-top: 16px; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; border: 1px dashed #d4d4d8; border-radius: 8px; background: #fafafa; padding: 0 14px; font-size: 14px; color: #3f3f46">
+            <span>Datos de buró avanzados · 12 campos con valores típicos</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600">Calcular PD</button>
+          <button style="min-height: 44px; padding: 0 18px; border: 1px solid #d4d4d8; border-radius: 8px; background: #ffffff; color: #18181b; font-size: 14px">Cargar caso de ejemplo</button>
+          <button style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: transparent; color: #52525b; font-size: 14px">Limpiar</button>
+        </div>
+      </section>
+
+      <aside aria-label="Resultado" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Resultado</h2>
+            <span style="font-size: 12px; color: #52525b">Modelo con subgrado</span>
+          </div>
+          <div style="margin-top: 16px; display: flex; align-items: flex-end; gap: 10px">
+            <div style="font-size: 52px; font-weight: 700; line-height: 1">17,0 %</div>
+            <div style="font-size: 13px; color: #52525b; padding-bottom: 6px">probabilidad de impago</div>
+          </div>
+          <div role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="60" aria-label="PD" style="margin-top: 14px; height: 8px; background: #e4e4e7; border-radius: 999px; overflow: hidden">
+            <div style="width: 28%; height: 100%; background: #d97706"></div>
+          </div>
+          <div style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 11px; color: #52525b"><span>0 %</span><span>Promedio 14,9 %</span><span>60 %</span></div>
+
+          <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <div style="border: 1px solid #e4e4e7; border-radius: 10px; padding: 12px">
+              <div style="font-size: 12px; color: #52525b">Banda de riesgo</div>
+              <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px">
+                <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #fde68a; color: #78350f; font-weight: 700">D</span>
+                <span style="font-size: 12px; color: #3f3f46">PD 16,1 – 22,9 %</span>
+              </div>
+            </div>
+            <div style="border: 1px solid #e4e4e7; border-radius: 10px; padding: 12px">
+              <div style="font-size: 12px; color: #52525b">Ganancia esperada</div>
+              <div style="margin-top: 6px; font-size: 20px; font-weight: 600">+0,6 %</div>
+              <div style="font-size: 11px; color: #52525b">del monto · costo 6 %</div>
+            </div>
+          </div>
+
+          <div role="status" style="margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 12px">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>
+            <div>
+              <div style="font-weight: 600; color: #78350f">Revisión manual</div>
+              <div style="font-size: 13px; color: #78350f">La ganancia esperada está cerca del punto de equilibrio (entre −1 % y +1 %).</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">Qué falta para continuar</h2>
+          <p style="margin: 0 0 14px; font-size: 13px; color: #52525b">Requisitos pendientes para que un analista cierre la revisión.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{pendientes}}" as="p" hint-placeholder-count="4">
+              <li style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45">
+                <span><strong style="font-weight: 600">{{p.nombre}}</strong><br><span style="color: #52525b">{{p.detalle}}</span></span>
+                <span style="flex: none; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{p.fondo}}; color: {{p.color}}">{{p.estado}}</span>
+              </li>
+            </sc-for>
+          </ul>
+          <p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e4e4e7; font-size: 12px; line-height: 1.5; color: #52525b">Por seguridad, la aplicación no muestra cuánto pesa cada dato en la evaluación.</p>
+        </div>
+      </aside>
+    </div>
+    <section aria-labelledby="plan-titulo" style="background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <div>
+          <h2 id="plan-titulo" style="margin: 0; font-size: 16px; font-weight: 600">Plan de pagos</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #52525b">Tabla de amortización con cuota fija: $12.000 al 11,5 % anual a 36 meses.</p>
+        </div>
+        <button style="min-height: 40px; padding: 0 16px; border: 1px solid #d4d4d8; border-radius: 8px; background: #ffffff; font-size: 14px">Descargar plan (CSV)</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #f4f4f5; border-radius: 8px; padding: 10px 14px"><div style="font-size: 12px; color: #52525b">Cuota mensual</div><div style="font-size: 18px; font-weight: 600">$395,71</div></div>
+        <div style="background: #f4f4f5; border-radius: 8px; padding: 10px 14px"><div style="font-size: 12px; color: #52525b">Número de cuotas</div><div style="font-size: 18px; font-weight: 600">36</div></div>
+        <div style="background: #f4f4f5; border-radius: 8px; padding: 10px 14px"><div style="font-size: 12px; color: #52525b">Total de intereses</div><div style="font-size: 18px; font-weight: 600">$2.245,63</div></div>
+        <div style="background: #f4f4f5; border-radius: 8px; padding: 10px 14px"><div style="font-size: 12px; color: #52525b">Total a pagar</div><div style="font-size: 18px; font-weight: 600">$14.245,63</div></div>
+      </div>
+      <div style="overflow: auto; max-height: 360px; border: 1px solid #e4e4e7; border-radius: 10px">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+          <thead>
+            <tr style="background: #fafafa; color: #3f3f46">
+              <th style="position: sticky; top: 0; background: #fafafa; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 1px solid #e4e4e7">Cuota</th>
+              <th style="position: sticky; top: 0; background: #fafafa; padding: 10px 12px; text-align: right; font-weight: 600; border-bottom: 1px solid #e4e4e7">Pago</th>
+              <th style="position: sticky; top: 0; background: #fafafa; padding: 10px 12px; text-align: right; font-weight: 600; border-bottom: 1px solid #e4e4e7">Interés</th>
+              <th style="position: sticky; top: 0; background: #fafafa; padding: 10px 12px; text-align: right; font-weight: 600; border-bottom: 1px solid #e4e4e7">Abono a capital</th>
+              <th style="position: sticky; top: 0; background: #fafafa; padding: 10px 12px; text-align: right; font-weight: 600; border-bottom: 1px solid #e4e4e7">Saldo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{plan}}" as="c" hint-placeholder-count="8">
+              <tr>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #f4f4f5">{{c.n}}</td>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #f4f4f5; text-align: right">{{c.pago}}</td>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #f4f4f5; text-align: right">{{c.interes}}</td>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #f4f4f5; text-align: right">{{c.capital}}</td>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #f4f4f5; text-align: right; font-weight: 500">{{c.saldo}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="agente-titulo" style="background: #18181b; border-radius: 16px; padding: 40px 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+      <h2 id="agente-titulo" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; color: #ffffff">ÁNGEL, el guardián de tu crédito</h2>
+      <p style="margin: 0; font-size: 16px; color: #d4d4d8">Te explica el estado de tu solicitud, lo que falta y tu plan de pagos.</p>
+      <a href="Agente.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #f2b866; color: #18181b; font-size: 15px; font-weight: 600; text-decoration: none">Habla con ÁNGEL</a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#18181b","options":["#18181b","#1d4ed8","#0f766e","#7c3aed"]},"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fmt = (x) => '$' + x.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const monto = 12000, r = 0.115 / 12, n = 36;
+    const cuota = monto * r / (1 - Math.pow(1 + r, -n));
+    let saldo = monto;
+    const plan = [];
+    for (let k = 1; k <= n; k++) {
+      const interes = saldo * r;
+      const capital = cuota - interes;
+      saldo = Math.max(saldo - capital, 0);
+      plan.push({ n: k, pago: fmt(cuota), interes: fmt(interes), capital: fmt(capital), saldo: fmt(saldo) });
+    }
+    return {
+      accent: this.props.accent ?? '#18181b',
+      plan,
+      pendientes: [
+        { nombre: 'Datos del formulario', detalle: 'Todos los campos obligatorios están diligenciados.', estado: 'Completo', fondo: '#dcfce7', color: '#166534' },
+        { nombre: 'Soporte de ingresos', detalle: 'Certificado laboral o declaración de renta del último año.', estado: 'Pendiente', fondo: '#fef3c7', color: '#92400e' },
+        { nombre: 'Extractos bancarios', detalle: 'Últimos 3 meses.', estado: 'Pendiente', fondo: '#fef3c7', color: '#92400e' },
+        { nombre: 'Revisión del analista', detalle: 'Se asigna al recibir los documentos.', estado: 'En espera', fondo: '#f4f4f5', color: '#3f3f46' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

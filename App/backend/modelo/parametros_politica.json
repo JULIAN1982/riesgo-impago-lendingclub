@@ -1,0 +1,193 @@
+{
+  "modelo_final": "xgboost",
+  "metodo_calibracion": "platt",
+  "regla": "E = (1 - PD) * G_grado - PD * L_grado; Aprobar si E >= margen, Rechazar si E <= -margen, Revisar en otro caso",
+  "margen_revision": 0.01,
+  "costo_operativo": 0.06,
+  "economia_por_grado": {
+    "A": {
+      "G": 0.039785308149871024,
+      "L": 0.43972855729877974,
+      "pd_equilibrio": 0.08297008911858353,
+      "pd_limite_aprobar": 0.062115634804434265,
+      "pd_limite_rechazar": 0.10382454343273279
+    },
+    "B": {
+      "G": 0.09398218451481022,
+      "L": 0.42226800039707035,
+      "pd_equilibrio": 0.1820477498344183,
+      "pd_limite_aprobar": 0.16267729672415565,
+      "pd_limite_rechazar": 0.20141820294468094
+    },
+    "C": {
+      "G": 0.13327734677827063,
+      "L": 0.42390539354690704,
+      "pd_equilibrio": 0.239198627546303,
+      "pd_limite_aprobar": 0.22125119436816132,
+      "pd_limite_rechazar": 0.2571460607244447
+    },
+    "D": {
+      "G": 0.17476764245357201,
+      "L": 0.42984089457375024,
+      "pd_equilibrio": 0.2890591709353821,
+      "pd_limite_aprobar": 0.27251954341181617,
+      "pd_limite_rechazar": 0.305598798458948
+    },
+    "E": {
+      "G": 0.2116703927418226,
+      "L": 0.43546414256820476,
+      "pd_equilibrio": 0.3270886982417283,
+      "pd_limite_aprobar": 0.3116359608983114,
+      "pd_limite_rechazar": 0.3425414355851452
+    },
+    "F": {
+      "G": 0.2584732312766308,
+      "L": 0.4424018445918501,
+      "pd_equilibrio": 0.3687864502191732,
+      "pd_limite_aprobar": 0.354518572327227,
+      "pd_limite_rechazar": 0.3830543281111194
+    },
+    "G": {
+      "G": 0.26408362705830896,
+      "L": 0.44768704806845105,
+      "pd_equilibrio": 0.3710234718665222,
+      "pd_limite_aprobar": 0.3569740029161203,
+      "pd_limite_rechazar": 0.38507294081692406
+    }
+  },
+  "bandas": {
+    "nombres": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "cortes_pd": [
+      0.06905715053145647,
+      0.11014444614598436,
+      0.1607103089078005,
+      0.2288187493385055
+    ],
+    "impago_validacion": {
+      "A": 0.04454011093633579,
+      "B": 0.0908601705439192,
+      "C": 0.13734580677208377,
+      "D": 0.19202748571901648,
+      "E": 0.29145624637801143
+    }
+  },
+  "grado_desde_sub_grade_num": "1-5 = A, 6-10 = B, 11-15 = C, 16-20 = D, 21-25 = E, 26-30 = F, 31-35 = G",
+  "periodo_economia": [
+    "2007-06-01",
+    "2014-12-31"
+  ],
+  "fecha": "2026-12-14 21:58",
+  "sensibilidad_costos": [
+    {
+      "Costo (% del monto)": 0.0,
+      "% Aprobar": 97.9675,
+      "% Revisar": 1.2865,
+      "% Rechazar": 0.7459,
+      "Impago aprobados, revisiones aprobadas (%)": 14.9205,
+      "Impago aprobados, revisiones rechazadas (%)": 14.688,
+      "Ganancia neta por 100: aprobar todo": 8.2286,
+      "Ganancia total: aprobar todo": 9939.3083,
+      "Ganancia total: política (revisiones aprobadas)": 9959.6197,
+      "Ganancia total: política (revisiones rechazadas)": 9922.2964,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": 0.2044,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": -0.1712,
+      "Impagos evitados (%), revisiones rechazadas": 4.8607
+    },
+    {
+      "Costo (% del monto)": 2.0,
+      "% Aprobar": 94.8017,
+      "% Revisar": 3.1658,
+      "% Rechazar": 2.0325,
+      "Impago aprobados, revisiones aprobadas (%)": 14.688,
+      "Impago aprobados, revisiones rechazadas (%)": 14.1401,
+      "Ganancia neta por 100: aprobar todo": 6.2286,
+      "Ganancia total: aprobar todo": 7523.5083,
+      "Ganancia total: política (revisiones aprobadas)": 7555.5964,
+      "Ganancia total: política (revisiones rechazadas)": 7547.1385,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": 0.4265,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": 0.3141,
+      "Impagos evitados (%), revisiones rechazadas": 11.369
+    },
+    {
+      "Costo (% del monto)": 4.0,
+      "% Aprobar": 87.2779,
+      "% Revisar": 7.5238,
+      "% Rechazar": 5.1983,
+      "Impago aprobados, revisiones aprobadas (%)": 14.1401,
+      "Impago aprobados, revisiones rechazadas (%)": 13.3813,
+      "Ganancia neta por 100: aprobar todo": 4.2286,
+      "Ganancia total: aprobar todo": 5107.7083,
+      "Ganancia total: política (revisiones aprobadas)": 5256.9185,
+      "Ganancia total: política (revisiones rechazadas)": 5184.3905,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": 2.9213,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": 1.5013,
+      "Impagos evitados (%), revisiones rechazadas": 22.7818
+    },
+    {
+      "Costo (% del monto)": 6.0,
+      "% Aprobar": 69.033,
+      "% Revisar": 18.2449,
+      "% Rechazar": 12.7221,
+      "Impago aprobados, revisiones aprobadas (%)": 13.3813,
+      "Impago aprobados, revisiones rechazadas (%)": 12.5766,
+      "Ganancia neta por 100: aprobar todo": 2.2286,
+      "Ganancia total: aprobar todo": 2691.9083,
+      "Ganancia total: política (revisiones aprobadas)": 3075.9305,
+      "Ganancia total: política (revisiones rechazadas)": 3054.1276,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": 14.2658,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": 13.4559,
+      "Impagos evitados (%), revisiones rechazadas": 42.5967
+    },
+    {
+      "Costo (% del monto)": 8.0,
+      "% Aprobar": 39.5993,
+      "% Revisar": 29.4337,
+      "% Rechazar": 30.967,
+      "Impago aprobados, revisiones aprobadas (%)": 12.5766,
+      "Impago aprobados, revisiones rechazadas (%)": 12.9997,
+      "Ganancia neta por 100: aprobar todo": 0.2286,
+      "Ganancia total: aprobar todo": 276.1083,
+      "Ganancia total: política (revisiones aprobadas)": 1386.4276,
+      "Ganancia total: política (revisiones rechazadas)": 1393.7847,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": 402.1318,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": 404.7963,
+      "Impagos evitados (%), revisiones rechazadas": 65.9642
+    },
+    {
+      "Costo (% del monto)": 10.0,
+      "% Aprobar": 18.5106,
+      "% Revisar": 21.0887,
+      "% Rechazar": 60.4007,
+      "Impago aprobados, revisiones aprobadas (%)": 12.9997,
+      "Impago aprobados, revisiones rechazadas (%)": 12.1741,
+      "Ganancia neta por 100: aprobar todo": -1.7714,
+      "Ganancia total: aprobar todo": -2139.6917,
+      "Ganancia total: política (revisiones aprobadas)": 437.1447,
+      "Ganancia total: política (revisiones rechazadas)": 459.198,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": NaN,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": NaN,
+      "Impagos evitados (%), revisiones rechazadas": 85.1004
+    },
+    {
+      "Costo (% del monto)": 12.0,
+      "% Aprobar": 4.6635,
+      "% Revisar": 13.8472,
+      "% Rechazar": 81.4894,
+      "Impago aprobados, revisiones aprobadas (%)": 12.1741,
+      "Impago aprobados, revisiones rechazadas (%)": 12.9949,
+      "Ganancia neta por 100: aprobar todo": -3.7714,
+      "Ganancia total: aprobar todo": -4555.4917,
+      "Ganancia total: política (revisiones aprobadas)": 12.018,
+      "Ganancia total: política (revisiones rechazadas)": 94.5197,
+      "Mejora vs aprobar todo (%), revisiones aprobadas": NaN,
+      "Mejora vs aprobar todo (%), revisiones rechazadas": NaN,
+      "Impagos evitados (%), revisiones rechazadas": 95.9932
+    }
+  ]
+}

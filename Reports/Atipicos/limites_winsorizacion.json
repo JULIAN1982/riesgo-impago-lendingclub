@@ -1,0 +1,197 @@
+{
+  "percentiles": [
+    0.01,
+    0.99
+  ],
+  "limites": {
+    "tot_coll_amt": {
+      "inferior": null,
+      "superior": 2990.429999999993
+    },
+    "total_rev_hi_lim": {
+      "inferior": 3000.0,
+      "superior": 128100.0
+    },
+    "tax_liens": {
+      "inferior": null,
+      "superior": 1.0
+    },
+    "annual_inc": {
+      "inferior": 17463.7695,
+      "superior": 240000.0
+    },
+    "revol_bal": {
+      "inferior": 218.0,
+      "superior": 78149.71999999997
+    },
+    "pub_rec": {
+      "inferior": null,
+      "superior": 2.0
+    },
+    "num_tl_90g_dpd_24m": {
+      "inferior": null,
+      "superior": 2.0
+    },
+    "total_bal_ex_mort": {
+      "inferior": 2679.0,
+      "superior": 202057.32999999978
+    },
+    "tot_hi_cred_lim": {
+      "inferior": 7800.0,
+      "superior": 692223.8999999998
+    },
+    "delinq_2yrs": {
+      "inferior": null,
+      "superior": 4.0
+    },
+    "avg_cur_bal": {
+      "inferior": 509.0,
+      "superior": 67931.72999999992
+    },
+    "num_accts_ever_120_pd": {
+      "inferior": null,
+      "superior": 5.0
+    },
+    "bc_open_to_buy": {
+      "inferior": null,
+      "superior": 63137.28999999998
+    },
+    "mo_sin_rcnt_tl": {
+      "inferior": null,
+      "superior": 45.0
+    },
+    "tot_cur_bal": {
+      "inferior": 3433.0,
+      "superior": 610988.8699999999
+    },
+    "total_il_high_credit_limit": {
+      "inferior": null,
+      "superior": 174936.33999999973
+    },
+    "mo_sin_rcnt_rev_tl_op": {
+      "inferior": null,
+      "superior": 77.0
+    },
+    "mths_since_recent_bc": {
+      "inferior": 1.0,
+      "superior": 129.0
+    },
+    "total_bc_limit": {
+      "inferior": 300.0,
+      "superior": 91500.0
+    },
+    "num_il_tl": {
+      "inferior": null,
+      "superior": 32.0
+    },
+    "mort_acc": {
+      "inferior": null,
+      "superior": 8.0
+    },
+    "num_bc_sats": {
+      "inferior": 1.0,
+      "superior": 13.0
+    },
+    "num_op_rev_tl": {
+      "inferior": 2.0,
+      "superior": 21.0
+    },
+    "num_actv_rev_tl": {
+      "inferior": 1.0,
+      "superior": 15.0
+    },
+    "num_rev_tl_bal_gt_0": {
+      "inferior": 1.0,
+      "superior": 15.0
+    },
+    "num_actv_bc_tl": {
+      "inferior": null,
+      "superior": 10.0
+    },
+    "num_bc_tl": {
+      "inferior": 1.0,
+      "superior": 23.0
+    },
+    "num_rev_accts": {
+      "inferior": 3.0,
+      "superior": 38.0
+    },
+    "num_tl_op_past_12m": {
+      "inferior": null,
+      "superior": 6.0
+    },
+    "num_sats": {
+      "inferior": 3.0,
+      "superior": 26.0
+    },
+    "mo_sin_old_rev_tl_op": {
+      "inferior": 38.0,
+      "superior": 457.0
+    },
+    "acc_open_past_24mths": {
+      "inferior": null,
+      "superior": 12.0
+    },
+    "fico_range_low": {
+      "inferior": null,
+      "superior": 795.0
+    },
+    "fico_range_high": {
+      "inferior": null,
+      "superior": 799.0
+    },
+    "open_acc": {
+      "inferior": 3.0,
+      "superior": 26.0
+    },
+    "installment": {
+      "inferior": 51.63,
+      "superior": 1213.12
+    },
+    "credit_history_months": {
+      "inferior": 47.0,
+      "superior": 466.0
+    },
+    "mths_since_recent_inq": {
+      "inferior": null,
+      "superior": 23.0
+    },
+    "funded_amnt": {
+      "inferior": 1500.0,
+      "superior": null
+    },
+    "loan_amnt": {
+      "inferior": 1500.0,
+      "superior": null
+    },
+    "total_acc": {
+      "inferior": 5.0,
+      "superior": 59.0
+    },
+    "mo_sin_old_il_acct": {
+      "inferior": 12.0,
+      "superior": 264.0
+    },
+    "int_rate": {
+      "inferior": 6.03,
+      "superior": 22.9
+    },
+    "dti": {
+      "inferior": 1.57,
+      "superior": 34.51429999999993
+    },
+    "revol_util": {
+      "inferior": 1.6,
+      "superior": 97.7
+    },
+    "bc_util": {
+      "inferior": 0.7,
+      "superior": 100.9
+    },
+    "pct_tl_nvr_dlq": {
+      "inferior": 65.0,
+      "superior": null
+    }
+  },
+  "no_winsorizar": []
+}

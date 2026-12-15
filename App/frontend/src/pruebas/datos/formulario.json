@@ -1,0 +1,674 @@
+{
+ "campos": [
+  {
+   "seccion": "0. Tipo de evaluación",
+   "nombre_es": "Tipo de evaluación",
+   "nombre_en": "Evaluation type",
+   "variables": [],
+   "origen": "Entrada",
+   "control": "Tabs",
+   "rango_texto": "Cliente LendingClub / Solicitud nueva",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": "Cliente LendingClub",
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Cliente LendingClub usa el modelo con subgrado; Solicitud nueva usa el modelo sin subgrado"
+  },
+  {
+   "seccion": "1. Datos del crédito",
+   "nombre_es": "Monto solicitado (USD)",
+   "nombre_en": "Loan amount (USD)",
+   "variables": [
+    "loan_amnt"
+   ],
+   "origen": "Entrada (no es variable del modelo)",
+   "control": "Input numérico",
+   "rango_texto": "1.000 – 35.000",
+   "rango_min": 1000.0,
+   "rango_max": 35000.0,
+   "por_defecto": 10000.0,
+   "obligatorio": true,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Solo para calcular la cuota a 36 meses"
+  },
+  {
+   "seccion": "1. Datos del crédito",
+   "nombre_es": "Tasa de interés anual (%)",
+   "nombre_en": "Annual interest rate (%)",
+   "variables": [
+    "int_rate"
+   ],
+   "origen": "Entrada (no es variable del modelo)",
+   "control": "Input / Slider",
+   "rango_texto": "6,03 – 22,9",
+   "rango_min": 6.03,
+   "rango_max": 22.9,
+   "por_defecto": 12.49,
+   "obligatorio": true,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Para la cuota y la economía de la política (grado)"
+  },
+  {
+   "seccion": "1. Datos del crédito",
+   "nombre_es": "Plazo",
+   "nombre_en": "Term",
+   "variables": [],
+   "origen": "Fijo",
+   "control": "Texto fijo",
+   "rango_texto": "36 meses",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": 36.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "El modelo solo aplica a préstamos a 36 meses"
+  },
+  {
+   "seccion": "1. Datos del crédito",
+   "nombre_es": "Subgrado LendingClub",
+   "nombre_en": "LendingClub sub-grade",
+   "variables": [
+    "sub_grade"
+   ],
+   "origen": "Entrada",
+   "control": "Select A1 … G5",
+   "rango_texto": "A1 – G5",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": null,
+   "obligatorio": true,
+   "modos": [
+    "cliente_lc"
+   ],
+   "notas": "Se envía como texto (A1…G5); el pipeline lo convierte a sub_grade_num"
+  },
+  {
+   "seccion": "1. Datos del crédito",
+   "nombre_es": "Propósito del crédito",
+   "nombre_en": "Loan purpose",
+   "variables": [
+    "purpose"
+   ],
+   "origen": "Entrada",
+   "control": "Select",
+   "rango_texto": "14 opciones (opciones_categoricas.csv)",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": "debt_consolidation",
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Se envía el código en inglés; el pipeline asigna el grupo internamente"
+  },
+  {
+   "seccion": "2. Ingresos y capacidad de pago",
+   "nombre_es": "Ingreso anual (USD)",
+   "nombre_en": "Annual income (USD)",
+   "variables": [
+    "annual_inc"
+   ],
+   "origen": "Entrada",
+   "control": "Input numérico",
+   "rango_texto": "17.464 – 240.000",
+   "rango_min": 17464.0,
+   "rango_max": 240000.0,
+   "por_defecto": 60000.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "2. Ingresos y capacidad de pago",
+   "nombre_es": "Endeudamiento, DTI (%)",
+   "nombre_en": "Debt-to-income ratio, DTI (%)",
+   "variables": [
+    "dti"
+   ],
+   "origen": "Entrada",
+   "control": "Slider",
+   "rango_texto": "1,57 – 34,51",
+   "rango_min": 1.57,
+   "rango_max": 34.51,
+   "por_defecto": 16.36,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "2. Ingresos y capacidad de pago",
+   "nombre_es": "Tenencia de vivienda",
+   "nombre_en": "Home ownership",
+   "variables": [
+    "home_ownership"
+   ],
+   "origen": "Entrada",
+   "control": "Select",
+   "rango_texto": "4 opciones (opciones_categoricas.csv)",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": "RENT",
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Se envía el código en inglés; el pipeline asigna el grupo internamente"
+  },
+  {
+   "seccion": "2. Ingresos y capacidad de pago",
+   "nombre_es": "Cuota mensual estimada",
+   "nombre_en": "Estimated monthly installment",
+   "variables": [
+    "installment"
+   ],
+   "origen": "Calculada",
+   "control": "Solo lectura",
+   "rango_texto": "—",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": null,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Cuota a 36 meses con el monto y la tasa (calcular_cuota); se envía al pipeline"
+  },
+  {
+   "seccion": "2. Ingresos y capacidad de pago",
+   "nombre_es": "Cuota / ingreso mensual",
+   "nombre_en": "Installment to monthly income",
+   "variables": [
+    "installment_to_income"
+   ],
+   "origen": "Calculada",
+   "control": "Solo lectura",
+   "rango_texto": "—",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": null,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Cuota ÷ (ingreso anual / 12). Solo informativo: el pipeline la recalcula"
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Puntaje FICO",
+   "nombre_en": "FICO score",
+   "variables": [
+    "fico_range_low",
+    "fico_range_high"
+   ],
+   "origen": "Entrada",
+   "control": "Slider",
+   "rango_texto": "Hasta 797",
+   "rango_min": null,
+   "rango_max": 797.0,
+   "por_defecto": 692.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Se envía fico_range_low = FICO − 2 y fico_range_high = FICO + 2 (rangos de 4 puntos de LendingClub)"
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Consultas al buró (últimos 6 meses)",
+   "nombre_en": "Credit inquiries (last 6 months)",
+   "variables": [
+    "inq_last_6mths"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 o más",
+   "rango_min": 0.0,
+   "rango_max": null,
+   "por_defecto": 0.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Cuentas abiertas (últimos 24 meses)",
+   "nombre_en": "Accounts opened (last 24 months)",
+   "variables": [
+    "acc_open_past_24mths"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 12",
+   "rango_min": 0.0,
+   "rango_max": 12.0,
+   "por_defecto": 4.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Uso del crédito rotativo (%)",
+   "nombre_en": "Revolving credit utilization (%)",
+   "variables": [
+    "revol_util"
+   ],
+   "origen": "Entrada",
+   "control": "Slider",
+   "rango_texto": "1,6 – 97,7",
+   "rango_min": 1.6,
+   "rango_max": 97.7,
+   "por_defecto": 56.1,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Saldo en crédito rotativo (USD)",
+   "nombre_en": "Revolving credit balance (USD)",
+   "variables": [
+    "revol_bal"
+   ],
+   "origen": "Entrada",
+   "control": "Input numérico",
+   "rango_texto": "218 – 78.150",
+   "rango_min": 218.0,
+   "rango_max": 78150.0,
+   "por_defecto": 10641.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "3. Perfil crediticio esencial",
+   "nombre_es": "Cupo disponible en tarjetas (USD)",
+   "nombre_en": "Available bankcard credit (USD)",
+   "variables": [
+    "bc_open_to_buy"
+   ],
+   "origen": "Entrada",
+   "control": "Input numérico",
+   "rango_texto": "0 – 63.137",
+   "rango_min": 0.0,
+   "rango_max": 63137.0,
+   "por_defecto": 3497.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Uso de tarjetas bancarias (%)",
+   "nombre_en": "Bankcard utilization (%)",
+   "variables": [
+    "bc_util"
+   ],
+   "origen": "Entrada",
+   "control": "Slider",
+   "rango_texto": "0,7 – 100,9",
+   "rango_min": 0.7,
+   "rango_max": 100.9,
+   "por_defecto": 69.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Sección avanzada, cerrada por defecto"
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "% de tarjetas con uso > 75 %",
+   "nombre_en": "% of bankcards over 75% utilization",
+   "variables": [
+    "percent_bc_gt_75"
+   ],
+   "origen": "Entrada",
+   "control": "Slider",
+   "rango_texto": "0 – 100",
+   "rango_min": 0.0,
+   "rango_max": 100.0,
+   "por_defecto": 50.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Total de cuentas de crédito",
+   "nombre_en": "Total credit accounts",
+   "variables": [
+    "total_acc"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "5 – 59",
+   "rango_min": 5.0,
+   "rango_max": 59.0,
+   "por_defecto": 23.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Cuentas rotativas activas",
+   "nombre_en": "Active revolving accounts",
+   "variables": [
+    "num_actv_rev_tl"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "1 – 15",
+   "rango_min": 1.0,
+   "rango_max": 15.0,
+   "por_defecto": 5.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Cuentas abiertas (últimos 12 meses)",
+   "nombre_en": "Accounts opened (last 12 months)",
+   "variables": [
+    "num_tl_op_past_12m"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 6",
+   "rango_min": 0.0,
+   "rango_max": 6.0,
+   "por_defecto": 2.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Créditos hipotecarios",
+   "nombre_en": "Mortgage accounts",
+   "variables": [
+    "mort_acc"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 8",
+   "rango_min": 0.0,
+   "rango_max": 8.0,
+   "por_defecto": 1.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Meses desde el crédito de cuotas más antiguo",
+   "nombre_en": "Months since oldest installment account",
+   "variables": [
+    "mo_sin_old_il_acct"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "12 – 264",
+   "rango_min": 12.0,
+   "rango_max": 264.0,
+   "por_defecto": 128.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Meses desde la última cuenta rotativa",
+   "nombre_en": "Months since most recent revolving account",
+   "variables": [
+    "mo_sin_rcnt_rev_tl_op"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 77",
+   "rango_min": 0.0,
+   "rango_max": 77.0,
+   "por_defecto": 8.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Meses desde la última cuenta abierta",
+   "nombre_en": "Months since most recent account opened",
+   "variables": [
+    "mo_sin_rcnt_tl"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 45",
+   "rango_min": 0.0,
+   "rango_max": 45.0,
+   "por_defecto": 6.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Meses desde la última tarjeta bancaria",
+   "nombre_en": "Months since most recent bankcard",
+   "variables": [
+    "mths_since_recent_bc"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "1 – 129",
+   "rango_min": 1.0,
+   "rango_max": 129.0,
+   "por_defecto": 14.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": null
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "Meses desde la última consulta al buró",
+   "nombre_en": "Months since most recent inquiry",
+   "variables": [
+    "mths_since_recent_inq"
+   ],
+   "origen": "Entrada",
+   "control": "Input entero",
+   "rango_texto": "0 – 23",
+   "rango_min": 0.0,
+   "rango_max": 23.0,
+   "por_defecto": 6.0,
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Se deshabilita si se marca el campo siguiente"
+  },
+  {
+   "seccion": "4. Datos de buró avanzados",
+   "nombre_es": "No tiene consultas registradas",
+   "nombre_en": "No inquiries on record",
+   "variables": [],
+   "origen": "Entrada",
+   "control": "Checkbox",
+   "rango_texto": "Sí / No",
+   "rango_min": null,
+   "rango_max": null,
+   "por_defecto": "No",
+   "obligatorio": false,
+   "modos": [
+    "cliente_lc",
+    "solicitud_nueva"
+   ],
+   "notas": "Si se marca, mths_since_recent_inq se envía vacío (null); el pipeline crea el indicador de faltante"
+  }
+ ],
+ "opciones": {
+  "purpose": [
+   {
+    "valor": "credit_card",
+    "nombre_es": "Tarjeta de crédito",
+    "nombre_en": "Credit card"
+   },
+   {
+    "valor": "car",
+    "nombre_es": "Vehículo",
+    "nombre_en": "Car"
+   },
+   {
+    "valor": "home_improvement",
+    "nombre_es": "Mejoras del hogar",
+    "nombre_en": "Home improvement"
+   },
+   {
+    "valor": "major_purchase",
+    "nombre_es": "Compra importante",
+    "nombre_en": "Major purchase"
+   },
+   {
+    "valor": "wedding",
+    "nombre_es": "Boda",
+    "nombre_en": "Wedding"
+   },
+   {
+    "valor": "debt_consolidation",
+    "nombre_es": "Consolidación de deudas",
+    "nombre_en": "Debt consolidation"
+   },
+   {
+    "valor": "house",
+    "nombre_es": "Compra de vivienda",
+    "nombre_en": "House purchase"
+   },
+   {
+    "valor": "medical",
+    "nombre_es": "Gastos médicos",
+    "nombre_en": "Medical expenses"
+   },
+   {
+    "valor": "vacation",
+    "nombre_es": "Vacaciones",
+    "nombre_en": "Vacation"
+   },
+   {
+    "valor": "educational",
+    "nombre_es": "Educación",
+    "nombre_en": "Education"
+   },
+   {
+    "valor": "renewable_energy",
+    "nombre_es": "Energía renovable",
+    "nombre_en": "Renewable energy"
+   },
+   {
+    "valor": "other",
+    "nombre_es": "Otro",
+    "nombre_en": "Other"
+   },
+   {
+    "valor": "moving",
+    "nombre_es": "Mudanza",
+    "nombre_en": "Moving"
+   },
+   {
+    "valor": "small_business",
+    "nombre_es": "Pequeña empresa",
+    "nombre_en": "Small business"
+   }
+  ],
+  "home_ownership": [
+   {
+    "valor": "MORTGAGE",
+    "nombre_es": "Hipoteca",
+    "nombre_en": "Mortgage"
+   },
+   {
+    "valor": "OWN",
+    "nombre_es": "Propia",
+    "nombre_en": "Own"
+   },
+   {
+    "valor": "RENT",
+    "nombre_es": "Arriendo",
+    "nombre_en": "Rent"
+   },
+   {
+    "valor": "OTHER",
+    "nombre_es": "Otra",
+    "nombre_en": "Other"
+   }
+  ]
+ }
+}

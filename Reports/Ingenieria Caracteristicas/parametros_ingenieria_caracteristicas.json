@@ -1,0 +1,90 @@
+{
+  "variables": {
+    "loan_to_income": {
+      "formula": "loan_amnt / annual_inc",
+      "tipo": "Capacidad de pago"
+    },
+    "installment_to_income": {
+      "formula": "installment / (annual_inc / 12)",
+      "tipo": "Capacidad de pago"
+    },
+    "revol_bal_to_income": {
+      "formula": "revol_bal / annual_inc",
+      "tipo": "Capacidad de pago"
+    },
+    "fico_mean": {
+      "formula": "(fico_range_low + fico_range_high) / 2",
+      "tipo": "Puntaje crediticio"
+    },
+    "grade_num": {
+      "formula": "A = 1, B = 2, …, G = 7",
+      "tipo": "Codificación ordinal"
+    },
+    "sub_grade_num": {
+      "formula": "A1 = 1, A2 = 2, …, G5 = 35",
+      "tipo": "Codificación ordinal"
+    },
+    "delinq_2yrs_gt0": {
+      "formula": "1 si delinq_2yrs > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "inq_last_6mths_gt0": {
+      "formula": "1 si inq_last_6mths > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "pub_rec_gt0": {
+      "formula": "1 si pub_rec > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "collections_12_mths_ex_med_gt0": {
+      "formula": "1 si collections_12_mths_ex_med > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "tot_coll_amt_gt0": {
+      "formula": "1 si tot_coll_amt > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "chargeoff_within_12_mths_gt0": {
+      "formula": "1 si chargeoff_within_12_mths > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "num_accts_ever_120_pd_gt0": {
+      "formula": "1 si num_accts_ever_120_pd > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "num_tl_90g_dpd_24m_gt0": {
+      "formula": "1 si num_tl_90g_dpd_24m > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    },
+    "pub_rec_bankruptcies_gt0": {
+      "formula": "1 si pub_rec_bankruptcies > 0; 0 en otro caso",
+      "tipo": "Indicador de ceros"
+    }
+  },
+  "tratamiento_relaciones": {
+    "loan_to_income": {
+      "mediana_imputacion": 0.18,
+      "limite_inferior": 0.0275,
+      "limite_superior": 0.4486842105263158
+    },
+    "installment_to_income": {
+      "mediana_imputacion": 0.07206426321842005,
+      "limite_inferior": 0.011196456,
+      "limite_superior": 0.18520026139817627
+    },
+    "revol_bal_to_income": {
+      "mediana_imputacion": 0.18484118625277163,
+      "limite_inferior": 0.00545,
+      "limite_superior": 0.7527261079584643
+    }
+  },
+  "grados": {
+    "A": 1,
+    "B": 2,
+    "C": 3,
+    "D": 4,
+    "E": 5,
+    "F": 6,
+    "G": 7
+  }
+}

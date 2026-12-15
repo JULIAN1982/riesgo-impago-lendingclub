@@ -1,0 +1,106 @@
+{
+  "modelo_final": "xgboost",
+  "metodo_calibracion": "platt",
+  "prestamos_prueba": 162236,
+  "metricas_prueba": {
+    "AUC": 0.7042311210729706,
+    "Gini": 0.4084622421459412,
+    "KS": 0.2952969785917286,
+    "PR-AUC": 0.2830565758384173,
+    "Brier": 0.1168836789784239,
+    "Log-loss": 0.38373618679599125,
+    "ECE": 0.00497599664433291,
+    "PD media": 0.14353083517435444,
+    "Impago real": 0.14708819250967725
+  },
+  "ic95": {
+    "AUC": [
+      0.7007251037965627,
+      0.7077864528219542
+    ],
+    "Gini": [
+      0.4014502075931255,
+      0.4155729056439083
+    ],
+    "KS": [
+      0.2899522302450706,
+      0.3026977129513604
+    ],
+    "PR-AUC": [
+      0.2775846255588964,
+      0.28841141691481037
+    ],
+    "Brier": [
+      0.11572232275356574,
+      0.11800184242532687
+    ],
+    "Log-loss": [
+      0.3806941357028051,
+      0.3867021495515452
+    ],
+    "ECE": [
+      0.0038549125168502807,
+      0.0068501282521733
+    ],
+    "PD media": [
+      0.14308706029707285,
+      0.14392979639133482
+    ],
+    "Impago real": [
+      0.1452871126013955,
+      0.1488142274217806
+    ]
+  },
+  "metricas_validacion": {
+    "AUC": 0.6960909192647629,
+    "Gini": 0.3921818385295257,
+    "KS": 0.286000258621111,
+    "PR-AUC": 0.27746650337872597,
+    "Brier": 0.12026857535481827,
+    "Log-loss": 0.39302943400084406,
+    "ECE": 0.0023925145537951535,
+    "PD media": 0.15124198935964717,
+    "Impago real": 0.15124596406987334
+  },
+  "psi_pd_val_prueba": 0.007839290231474018,
+  "politica_prueba": {
+    "Base: aprobar todo": {
+      "Tasa de aprobación (%)": 100.0,
+      "Impago de aprobados (%)": 14.7088,
+      "% de impagos evitados": 0.0,
+      "Buenos pagadores rechazados": 0,
+      "Ganancia por 100 prestados (aprobados)": 2.2496,
+      "Ganancia total": 3649.7147,
+      "Mejora vs aprobar todo (%)": 0.0,
+      "IC 95 % mejora inferior": NaN,
+      "IC 95 % mejora superior": NaN
+    },
+    "Política: revisiones aprobadas": {
+      "Tasa de aprobación (%)": 88.8631,
+      "Impago de aprobados (%)": 12.9772,
+      "% de impagos evitados": 21.5983,
+      "Buenos pagadores rechazados": 12914,
+      "Ganancia por 100 prestados (aprobados)": 2.9682,
+      "Ganancia total": 4279.2221,
+      "Mejora vs aprobar todo (%)": 17.2481,
+      "IC 95 % mejora inferior": 15.2249,
+      "IC 95 % mejora superior": 19.5097
+    },
+    "Política: revisiones rechazadas": {
+      "Tasa de aprobación (%)": 72.5468,
+      "Impago de aprobados (%)": 12.1796,
+      "% de impagos evitados": 39.9279,
+      "Buenos pagadores rechazados": 35011,
+      "Ganancia por 100 prestados (aprobados)": 3.5895,
+      "Ganancia total": 4224.7811,
+      "Mejora vs aprobar todo (%)": 15.7565,
+      "IC 95 % mejora inferior": 12.8873,
+      "IC 95 % mejora superior": 18.7707
+    }
+  },
+  "distribucion_decisiones": {
+    "Aprobar": 72.547,
+    "Revisar": 16.316,
+    "Rechazar": 11.137
+  }
+}

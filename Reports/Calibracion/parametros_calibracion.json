@@ -1,0 +1,33 @@
+{
+  "modelo_final": "xgboost",
+  "metodo_final": "platt",
+  "criterio": "Brier y ECE empatados; PD media más cercana a la tasa real",
+  "justificacion": "XGBoost calibrado con platt (sigmoide) queda como modelo final (Brier y ECE empatados; PD media más cercana a la tasa real). Brier 0.12027 frente a 0.12026 de LightGBM; ECE 0.0024 frente a 0.0029; PD media 15.12 % frente a una tasa real de 15.12 %. AUC 0.6961. Como referencia, la regresión logística calibrada obtiene Brier 0.12082 y AUC 0.6900.",
+  "metodo_por_modelo": {
+    "xgboost": "platt",
+    "lightgbm": "platt",
+    "regresion_logistica": "isotonica"
+  },
+  "candidatos": [
+    "xgboost",
+    "lightgbm"
+  ],
+  "referencia": [
+    "regresion_logistica"
+  ],
+  "metricas_oof_modelo_final": {
+    "AUC": 0.6960909192647629,
+    "Brier": 0.12026857535481827,
+    "Log-loss": 0.39302943400084406,
+    "ECE": 0.0023925145537951565,
+    "PD media": 0.15124198935964717,
+    "Tasa real": 0.15124596406987334
+  },
+  "tolerancias": {
+    "brier": 0.0002,
+    "ece": 0.002
+  },
+  "pliegues": 5,
+  "bandas_ece": 10,
+  "fecha": "2026-12-14 20:14"
+}

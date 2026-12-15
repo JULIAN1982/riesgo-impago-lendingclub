@@ -1,0 +1,41 @@
+{
+  "uso": "Modo solicitud_nueva: grado para la economía de la política (G y L)",
+  "metodo": "Puntos de corte entre grados consecutivos que maximizan los aciertos",
+  "periodo_elegido": "2014",
+  "grados": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "cortes_tasa_pct": [
+    9.035,
+    12.92,
+    15.45,
+    18.955,
+    23.415,
+    25.685000000000002
+  ],
+  "regla": "grado = grados[número de cortes menores que la tasa] (np.searchsorted(cortes, tasa, side=\"left\")); por debajo del primer corte A, por encima del último G",
+  "rango_observado_pct": {
+    "p1": 6.03,
+    "p99": 22.9,
+    "nota": "Fuera de este rango la app muestra un aviso; el grado se asigna igual (extremo)"
+  },
+  "validacion_2015": {
+    "2007-2014": {
+      "aciertos_grado_%": 74.4432486132958,
+      "a_un_grado_o_menos_%": 99.99006540276513,
+      "misma_decision_%": 88.98832684824902
+    },
+    "2014": {
+      "aciertos_grado_%": 81.20953721334547,
+      "a_un_grado_o_menos_%": 99.99006540276513,
+      "misma_decision_%": 91.12343737064327
+    }
+  },
+  "fecha": "2026-12-15 09:16"
+}
