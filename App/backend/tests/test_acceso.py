@@ -8,6 +8,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.base_datos import obtener_motor
 from app.main import app
 from app.privacidad_http import SinParametros
 from app.seguridad import MAX_INTENTOS
@@ -158,6 +159,40 @@ def test_bloqueo_en_angel(anonimo, cliente, casos, claves, motor, monkeypatch):
     assert anonimo.post("/api/sesion", json={"clave": claves["asesor"]}).status_code == 200  # cuentas separadas
     vencer_bloqueo(motor)
     assert abrir(bueno) == 200
+
+
+def test_el_bloqueo_usa_la_direccion_real_detras_del_proxy(anonimo, claves, monkeypatch, motor):
+    """En Render todas las peticiones llegan desde el proxy: el bloqueo de una persona no debe afectar a las demás."""
+    monkeypatch.setenv("ENCABEZADO_IP", "CF-Connecting-IP")
+
+    def entrar(clave, ip, **otros):
+        encabezados = {"CF-Connecting-IP": ip, **otros}
+        return anonimo.post("/api/sesion", json={"clave": clave}, headers=encabezados).status_code
+
+    # Inventar X-Forwarded-For en cada intento no evita el bloqueo
+    intentos = [entrar("mala", "203.0.113.7", **{"X-Forwarded-For": f"198.51.100.{n}"}) for n in range(6)]
+    assert intentos == [401] * 5 + [429]
+    assert entrar(claves["asesor"], "203.0.113.8") == 200
+    assert entrar("mala", "no es una dirección".encode()) == 401  # se usa la de la conexión
+    with Session(motor) as sesion:
+        assert set(sesion.scalars(select(IntentoFallido.origen))) == {"203.0.113.7", "testclient"}
+
+
+def test_sin_proxy_no_se_cree_en_el_encabezado(anonimo):
+    for n in range(5):
+        anonimo.post("/api/sesion", json={"clave": "mala"}, headers={"CF-Connecting-IP": f"203.0.113.{n}"})
+    assert anonimo.post("/api/sesion", json={"clave": "mala"}).status_code == 429
+
+
+@pytest.mark.parametrize("inicio", ["postgres://", "postgresql://", "postgresql+psycopg://"])
+def test_la_direccion_de_neon_se_acepta_como_la_entrega(monkeypatch, inicio):
+    monkeypatch.setenv("DATABASE_URL", f" {inicio}u:c@servidor.neon.tech/base?sslmode=require\n")
+    obtener_motor.cache_clear()
+    try:
+        url = obtener_motor().url
+    finally:
+        obtener_motor.cache_clear()
+    assert (url.drivername, url.host, url.query["sslmode"]) == ("postgresql+psycopg", "servidor.neon.tech", "require")
 
 
 def test_los_registros_no_guardan_parametros(anonimo):

@@ -1,0 +1,27 @@
+# Servicio de Render (Blueprint). Ninguna clave va aquí: las de "sync: false" se escriben en Render.
+services:
+  - type: web
+    name: riesgo-impago-lendingclub
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: App
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DATABASE_URL # Neon
+        sync: false
+      - key: OPENROUTER_API_KEY # ÁNGEL
+        sync: false
+      - key: MODO_DEMO
+        value: "true"
+      - key: LIMPIEZA_DIARIA
+        value: "true"
+      - key: ANGEL_MAX_DIARIO
+        value: "100"
+      - key: ENCABEZADO_IP
+        value: CF-Connecting-IP
+      # Render las crea al azar. No se usan mientras MODO_DEMO sea true
+      - key: CLAVE_ASESOR
+        generateValue: true
+      - key: CLAVE_ANALISTA
+        generateValue: true

@@ -52,10 +52,10 @@ Lending Club Loan Data/
 | Capa | Elección |
 |---|---|
 | Backend | Python + FastAPI + Uvicorn + Pydantic |
-| Base de datos | SQLAlchemy 2.x. Local: **SQL Server** (`mssql+pyodbc`, **ODBC Driver 17**, autenticación de Windows). Producción: **PostgreSQL** en Render (`postgresql+psycopg`). Solo cambia `DATABASE_URL` |
+| Base de datos | SQLAlchemy 2.x. Local: **SQL Server** (`mssql+pyodbc`, **ODBC Driver 17**, autenticación de Windows). Producción: **PostgreSQL** en **Neon** (`postgresql+psycopg`). Solo cambia `DATABASE_URL` |
 | Frontend | React + Vite + **TypeScript** + Tailwind CSS + **shadcn/ui** |
 | Agente | Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) a través de **OpenRouter**, con *tool use* y *streaming* (API compatible con OpenAI, SDK `openai` de Python) |
-| Despliegue | Render |
+| Despliegue | Render, un solo servicio con Docker: el backend también entrega la interfaz |
 | Node | v24 (instalado: v24.22.3) |
 
 ### Versiones del modelo (no cambiar)
@@ -152,6 +152,10 @@ Cada requisito tiene un estado: `pendiente`, `completo` o `en_espera` ("Revisió
   - **Cliente** no abre sesión en el servidor: solo usa lo público (ÁNGEL y "Acerca del modelo"). El navegador lo recuerda en la pestaña hasta "Salir".
   - Cambiar `MODO_DEMO` cierra las sesiones abiertas.
 - **Solo datos ficticios en la versión publicada (decisión aprobada):** la versión pública en Render solo tendrá datos ficticios, con un aviso visible en el formulario. En Render se crean claves nuevas: las locales no se reutilizan.
+- **Limpieza diaria (decisión aprobada):** variable `LIMPIEZA_DIARIA`, encendida **solo en Render**. La primera petición de cada día (hora de Colombia) borra, antes de responder, lo que agregaron los visitantes y deja los 20 casos de ejemplo como al inicio. No depende de una hora fija, porque el servicio gratuito se duerme.
+  - Los 20 casos van en modo `cliente_lc`, conservan su número y toman la fecha del día; sus requisitos vuelven al estado inicial. Si cambia la versión del modelo, se evalúan de nuevo.
+  - Solo actúa si `MODO_DEMO` también es `true`, y se niega a borrar (503) una base que ya tenía solicitudes antes de encenderla.
+- **Dirección de red en Render:** la real llega en `CF-Connecting-IP` (variable `ENCABEZADO_IP`). No se usa `X-Forwarded-For`, porque Render conserva lo que el visitante escriba ahí y permitiría evitar el bloqueo.
 - **Formato de la explicación (decisión aprobada):**
   - Contribuciones agrupadas **por concepto**: se suman las columnas que vienen del mismo dato (propósito, vivienda, consultas de 6 meses, meses desde la última consulta). Son 24 conceptos en `cliente_lc` y 23 en `solicitud_nueva`.
   - Escala **logit calibrado** (contribución × pendiente de Platt): base + contribuciones = logit de la PD mostrada.
@@ -226,10 +230,10 @@ Prefijo `/api`. Qué rutas exigen sesión: sección 8. Montos en dólares, tasas
 
 ## 11. Base de datos
 
-Variables de entorno: `DATABASE_URL`, `MODO_DEMO`, `CLAVE_ASESOR`, `CLAVE_ANALISTA` y las de ÁNGEL de la sección 14 (ver `backend/.env.example`).
+Variables de entorno: `DATABASE_URL`, `MODO_DEMO`, `LIMPIEZA_DIARIA`, `ENCABEZADO_IP`, `CLAVE_ASESOR`, `CLAVE_ANALISTA` y las de ÁNGEL de la sección 14 (ver `backend/.env.example`).
 
 - Local, con autenticación de Windows (sin usuario ni clave): `mssql+pyodbc://@localhost/PD_LendingClub?driver=ODBC+Driver+17+for+SQL+Server&Trusted_Connection=yes&TrustServerCertificate=yes`
-- Render: `postgresql+psycopg://...` (la entrega Render)
+- Render: la dirección que entrega Neon, sin cambios (`postgresql://...`); la app le agrega la librería `psycopg`
 - Pruebas de `pytest`: **SQLite en memoria**, creada con la migración real. Nunca usan `DATABASE_URL`.
 
 Tablas:
@@ -239,6 +243,7 @@ Tablas:
 - `conversaciones_agente` (migración `0004`): id, conversacion_id, solicitud_id, rol (`usuario` o `angel`), contenido, fecha. Una fila por mensaje; `solicitud_id` va vacío si se conversa sin solicitud.
 - `sesiones_acceso` (migración `0005`): huella, rol, expira.
 - `intentos_fallidos` (migración `0005`): id, ambito (`clave` o `solicitud`), origen (dirección de red), fecha. Se borran al vencer el bloqueo.
+- `control_limpieza` (migración `0006`): id, dia, casos. Una sola fila, con el último día limpiado y los números de los 20 casos.
 
 Migraciones con Alembic. Usar tipos portables entre SQL Server y PostgreSQL (`sqlalchemy.JSON`, `DateTime(timezone=True)`, `Numeric`).
 
@@ -269,7 +274,16 @@ Ver sección 14.
 - Prueba final con OpenRouter y **solo datos ficticios**, con intentos de sacarle cómo pesa cada dato. Repetirla si cambian el modelo o el mensaje de sistema.
 
 ### Fase 6 — Despliegue en Render
-Backend (servicio web), frontend (sitio estático) y PostgreSQL. Verificar las condiciones de los planes al momento de publicar.
+**Decisiones aprobadas**
+
+- **GitHub:** repositorio privado. No se suben `.env`, `Datasets`, `Modelos`, el notebook ni los informes con textos de prestatarios (ver `.gitignore`).
+- **Render, plan gratuito:** un solo servicio web, descrito en `render.yaml` (raíz del repositorio) y `App/Dockerfile`. Al arrancar aplica las migraciones.
+- **Neon, plan gratuito**, para PostgreSQL.
+- **Valores en Render:** `MODO_DEMO=true`, `LIMPIEZA_DIARIA=true` y `ANGEL_MAX_DIARIO=100`. La clave de OpenRouter es nueva, con tope de gasto, y no va en el `.env` local.
+
+**Pruebas:** `tests/test_interfaz.py`, `tests/test_limpieza.py` y la del encabezado de red en `tests/test_acceso.py`. En Linux la PD puede variar en decimales (máximo visto: 4e-8, en 1 de 40), sin cambiar bandas ni decisiones.
+
+**Comprobar al publicar:** ver la sección 15.
 
 ## 13. Diseño visual
 
@@ -361,5 +375,5 @@ El diseño aprobado está en `App/docs/diseno/`:
 
 1. Cualquier cambio al formulario respecto al diseño.
 2. **En la Fase 6, al publicar:**
-   - Frontend y backend deben quedar bajo la misma dirección (regla `/api/*` del sitio estático), porque la cookie no viaja entre sitios distintos. Comprobar que el *streaming* de ÁNGEL siga funcionando.
-   - Configurar uvicorn para recibir la dirección de red real detrás del proxy. Si no, el bloqueo de una persona bloquearía a todas.
+   - Comprobar que el *streaming* de ÁNGEL y la cookie de la sesión funcionen a través de Render.
+   - Comprobar que el bloqueo distinga visitantes y que no se evite inventando `X-Forwarded-For` o `CF-Connecting-IP`.

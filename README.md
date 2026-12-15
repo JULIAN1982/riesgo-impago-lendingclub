@@ -120,6 +120,12 @@ npm test
 
 No usan tu base de datos ni gastan en OpenRouter.
 
+## Publicar en Render
+
+`render.yaml` describe un solo servicio: `App/Dockerfile` compila la interfaz y el backend la entrega junto con la API. La base de datos es PostgreSQL, en [Neon](https://neon.com). En Render solo se escriben `DATABASE_URL` y `OPENROUTER_API_KEY`.
+
+La versión publicada usa `LIMPIEZA_DIARIA=true`: cada día **borra** lo que agregaron los visitantes y deja 20 casos de ejemplo. No la enciendas en tu equipo.
+
 ## Datos
 
 Los datos **no están en este repositorio**, por su tamaño (unos 3,5 GB) y porque incluyen textos escritos por los prestatarios. Se descargan de Kaggle, con una cuenta gratuita: [All Lending Club loan data](https://www.kaggle.com/datasets/wordsforthewise/lending-club), de Nathan George.

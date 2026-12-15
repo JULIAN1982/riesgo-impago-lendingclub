@@ -5,6 +5,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from app.servicios.modelo import ServicioModelo
+
 DIR_DOCS = Path(__file__).resolve().parents[3] / "docs"
 MODOS = {
     "Ambos": ["cliente_lc", "solicitud_nueva"],
@@ -88,3 +90,25 @@ def obtener_campos() -> list[dict[str, Any]]:
             }
         )
     return campos
+
+
+def casos_de_ejemplo(servicio: ServicioModelo) -> list[dict[str, Any]]:
+    """Solo las entradas (nunca el resultado esperado), con la forma que recibe POST /evaluar."""
+    casos = []
+    for n, caso in enumerate(servicio.casos_control, start=1):
+        datos = dict(caso["entrada"])
+        datos.pop("installment")  # la cuota se calcula con el monto y la tasa
+        casos.append(
+            {
+                "id": caso["id"],
+                "cliente": {  # ficticio: los casos de control no traen datos personales
+                    "identificacion": f"PRUEBA{n:02}",
+                    "nombre": f"Cliente de prueba {n:02}",
+                    "autorizacion_datos": True,
+                },
+                "monto": datos.pop("loan_amnt"),
+                "tasa": datos.pop("int_rate"),
+                "datos": datos,
+            }
+        )
+    return casos

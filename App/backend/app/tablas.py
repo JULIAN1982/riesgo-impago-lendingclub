@@ -1,8 +1,8 @@
 """Tablas de la aplicación, con tipos portables entre SQL Server y PostgreSQL."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Numeric, String, Unicode, UnicodeText
+from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Numeric, String, Unicode, UnicodeText
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from app.base_datos import Base
@@ -94,3 +94,13 @@ class IntentoFallido(Base):
     ambito: Mapped[str] = mapped_column(String(20))  # clave o solicitud
     origen: Mapped[str] = mapped_column(String(45))  # dirección de red
     fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora_utc)
+
+
+class ControlLimpieza(Base):
+    """Una sola fila (id 1), creada por la migración: último día limpiado y números de los casos de ejemplo."""
+
+    __tablename__ = "control_limpieza"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
+    dia: Mapped[date | None] = mapped_column(Date)  # de Colombia; vacío si nunca se ha limpiado
+    casos: Mapped[list[int]] = mapped_column(JSON)

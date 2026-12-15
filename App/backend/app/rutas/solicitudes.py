@@ -13,12 +13,12 @@ from app.esquemas import (
     SolicitudEvaluada,
 )
 from app.seguridad import SesionObligatoria, exigir_analista
-from app.servicios.evaluacion import aviso_tasa, evaluar
+from app.servicios.evaluacion import aviso_tasa
 from app.servicios.formulario import nombre_de_opcion
 from app.servicios.modelo import Modo, ServicioModelo
-from app.servicios.pagos import a_centavos
-from app.servicios.requisitos import MENSAJES, REQUISITOS, REVISION_ANALISTA
-from app.tablas import RequisitoSolicitud, Solicitud, ahora_utc
+from app.servicios.requisitos import MENSAJES, REVISION_ANALISTA
+from app.servicios.solicitudes import crear_solicitud
+from app.tablas import Solicitud
 
 router = APIRouter(tags=["solicitudes"])
 
@@ -50,25 +50,7 @@ def buscar_solicitud(sesion: Session, solicitud_id: int) -> Solicitud:
 
 @router.post("/evaluar")
 def evaluar_solicitud(peticion: PeticionEvaluar, sesion: Sesion, servicio: Servicio) -> SolicitudEvaluada:
-    e = evaluar(peticion.modo, peticion.datos.model_dump(), peticion.monto, peticion.tasa, servicio)
-    solicitud = Solicitud(
-        cliente_identificacion=peticion.cliente.identificacion,
-        cliente_nombre=peticion.cliente.nombre,
-        autorizacion_datos=peticion.cliente.autorizacion_datos,
-        fecha_autorizacion=ahora_utc(),
-        modo=peticion.modo.value,
-        entrada=e.entrada,
-        monto=peticion.monto,
-        tasa=peticion.tasa,
-        cuota=float(a_centavos(e.cuota)),
-        pd=e.pd,
-        banda=e.banda,
-        grado=e.grado,
-        decision=e.decision,
-        ganancia_esperada=e.ganancia_esperada,
-        version_modelo=servicio.version(peticion.modo),
-        requisitos=[RequisitoSolicitud(nombre=n, estado=estado) for n, estado in REQUISITOS[e.decision]],
-    )
+    solicitud = crear_solicitud(peticion, servicio)
     sesion.add(solicitud)
     sesion.commit()
     return SolicitudEvaluada.model_validate(solicitud_completa(solicitud, servicio))

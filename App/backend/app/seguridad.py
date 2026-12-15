@@ -8,6 +8,7 @@ import secrets
 from collections.abc import Callable
 from datetime import timedelta
 from enum import StrEnum
+from ipaddress import ip_address
 from threading import Lock
 from typing import Annotated
 
@@ -59,6 +60,17 @@ def _claves() -> dict[Rol, str]:
 
 
 def _origen(request: Request) -> str:
+    """Dirección de red de quien hace la petición.
+
+    En Render todas llegan desde su proxy: la real viene en el encabezado que diga ENCABEZADO_IP. No sirve
+    X-Forwarded-For, porque Render conserva lo que el visitante escriba ahí y bastaría cambiarlo para evitar el bloqueo.
+    """
+    encabezado = os.environ.get("ENCABEZADO_IP", "").strip()
+    if encabezado:
+        try:
+            return str(ip_address(request.headers.get(encabezado, "").strip()))
+        except ValueError:
+            pass  # falta o no es una dirección: se usa la de la conexión
     return request.client.host if request.client else "desconocido"
 
 

@@ -32,6 +32,8 @@ def modo_demo(request):
 @pytest.fixture(autouse=True)
 def claves(monkeypatch, modo_demo):
     monkeypatch.setenv("MODO_DEMO", "true" if modo_demo else "false")
+    for variable in ("LIMPIEZA_DIARIA", "ENCABEZADO_IP"):  # solo se usan en Render
+        monkeypatch.delenv(variable, raising=False)
     monkeypatch.setenv("CLAVE_ASESOR", CLAVES["asesor"])
     monkeypatch.setenv("CLAVE_ANALISTA", CLAVES["analista"])
     return CLAVES
