@@ -44,7 +44,7 @@ def test_la_primera_peticion_carga_los_20_casos(encendida, cliente, servicio):
     assert sorted(s["id"] for s in guardadas) == list(range(1, 21))
     for s in guardadas:
         esperado = servicio.casos_control[s["id"] - 1]["esperado_con_subgrado"]
-        assert s["pd"] == pytest.approx(esperado["pd"], abs=1e-9)
+        assert s["pd"] == pytest.approx(esperado["pd"], abs=1e-6)
         assert (s["decision"], s["cliente_identificacion"]) == (esperado["decision"], f"PRUEBA{s['id']:02}")
 
 

@@ -250,7 +250,8 @@ Migraciones con Alembic. Usar tipos portables entre SQL Server y PostgreSQL (`sq
 ## 12. Fases y criterios de terminado
 
 ### Fase 3 — Backend
-- **3a.** Estructura, `requirements.txt`, carga de modelos, `/salud`. **Prueba clave:** los 20 `casos_control.json` reproducen la PD (tolerancia 1e-9), la banda y la decisión del modo `cliente_lc`, y la PD y la banda del modo `solicitud_nueva`.
+- **3a.** Estructura, `requirements.txt`, carga de modelos, `/salud`. **Prueba clave:** los 20 `casos_control.json` reproducen la PD (tolerancia 1e-6), la banda y la decisión del modo `cliente_lc`, y la PD y la banda del modo `solicitud_nueva`.
+  - **Tolerancia (decisión aprobada):** 1e-6 para la PD en todos los sistemas, y también para la ganancia esperada, que se calcula con ella. La banda y la decisión deben coincidir **exactamente**. Entre Windows y Linux hay una diferencia numérica normal en los últimos decimales (máximo visto: 4e-8, en 1 de 40 cálculos), sin efecto en la banda ni en la decisión.
   - Prueba de la regla tasa → grado: 8,5 % → A; 9,03 % → A; 9,04 % → B; 14 % → C; 30 % → G; 5 % → A con aviso de fuera de rango; 12 % → B sin aviso.
 - **3b.** `/evaluar`, `/plan-pagos`, `/simular-abono`, base de datos, historial y requisitos.
   - Prueba del plan: $12.000 al 11,5 % a 36 meses → cuota **$395,71**, intereses **$2.245,63**, total **$14.245,63**; cuota 1: interés $115,00 y capital $280,71; cuota 36: pago $395,78 y saldo 0.
@@ -281,7 +282,7 @@ Ver sección 14.
 - **Neon, plan gratuito**, para PostgreSQL.
 - **Valores en Render:** `MODO_DEMO=true`, `LIMPIEZA_DIARIA=true` y `ANGEL_MAX_DIARIO=100`. La clave de OpenRouter es nueva, con tope de gasto, y no va en el `.env` local.
 
-**Pruebas:** `tests/test_interfaz.py`, `tests/test_limpieza.py` y la del encabezado de red en `tests/test_acceso.py`. En Linux la PD puede variar en decimales (máximo visto: 4e-8, en 1 de 40), sin cambiar bandas ni decisiones.
+**Pruebas:** `tests/test_interfaz.py`, `tests/test_limpieza.py` y la del encabezado de red en `tests/test_acceso.py`.
 
 **Comprobar al publicar:** ver la sección 15.
 

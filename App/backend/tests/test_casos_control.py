@@ -6,7 +6,8 @@ import pytest
 from app.servicios.modelo import DIR_MODELO, Modo
 from app.servicios.politica import aplicar_politica, calcular_banda, grado_desde_subgrado
 
-TOLERANCIA = 1e-9
+# Windows y Linux difieren en los últimos decimales (máximo visto: 4e-8). La banda y la decisión se comparan exactas
+TOLERANCIA = 1e-6
 CASOS = json.loads((DIR_MODELO / "casos_control.json").read_text(encoding="utf-8"))
 
 por_caso = pytest.mark.parametrize("caso", CASOS, ids=[c["id"] for c in CASOS])

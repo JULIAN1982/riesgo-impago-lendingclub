@@ -24,10 +24,10 @@ def test_evaluar_reproduce_los_casos_de_control(evaluar, servicio):
     for caso in servicio.casos_control:
         con, sin = caso["esperado_con_subgrado"], caso["esperado_sin_subgrado"]
         r = evaluar(caso["id"])
-        assert r["pd"] == pytest.approx(con["pd"], rel=0, abs=1e-9)
+        assert r["pd"] == pytest.approx(con["pd"], rel=0, abs=1e-6)
         assert (r["banda"], r["grado"], r["decision"]) == (con["banda"], con["grado"], con["decision"])
         r = evaluar(caso["id"], "solicitud_nueva")
-        assert r["pd"] == pytest.approx(sin["pd"], rel=0, abs=1e-9)
+        assert r["pd"] == pytest.approx(sin["pd"], rel=0, abs=1e-6)
         assert r["banda"] == sin["banda"]
 
 
