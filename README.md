@@ -14,7 +14,7 @@ Proyecto académico de *Machine Learning* de Julián Alberto Suárez Sánchez. E
 | `App/docs/` | Campos del formulario y diseño de las pantallas |
 | `App/CLAUDE.md` | Especificación completa de la aplicación |
 
-El análisis (datos, entrenamiento, calibración, política y exportación) se hizo en un notebook que **no está en este repositorio**, porque sus resultados muestran textos escritos por prestatarios.
+El análisis (datos, entrenamiento, calibración, política y exportación) está en el notebook [Scripts/Proyecto_Riesgo_Impago.ipynb](Scripts/Proyecto_Riesgo_Impago.ipynb). Se publica sin salidas, porque sus resultados muestran textos escritos por prestatarios; las gráficas principales están en la sección Resultados de este README.
 
 La aplicación tiene cinco partes:
 
@@ -53,6 +53,38 @@ El modelo final es **XGBoost con calibración de Platt**. Se evaluó **una sola 
 **Solicitudes nuevas:** cuando no hay subgrado de LendingClub se usa un segundo modelo. Su AUC es 0,6849, medida en validación (enero a junio de 2015). No se compara directamente con la del modelo principal.
 
 Se compararon ocho modelos en validación. Los cuatro mejores quedaron a menos de 0,001 de AUC y se eligió el más simple de ellos, XGBoost.
+
+### Gráficas principales
+
+**Comparación de modelos**
+
+![Comparación de modelos](Reports/Seleccion%20Modelo/fig_auc_modelos.png)
+
+AUC de los ocho modelos en validación: los cuatro mejores quedan casi empatados y se elige XGBoost, en dorado.
+
+**Efecto de la calibración**
+
+![Efecto de la calibración](Reports/Calibracion/fig_calibracion.png)
+
+PD media frente a impago real por decil en validación: sin calibrar, XGBoost exagera el riesgo; después de calibrar, sus PD siguen casi exactamente la diagonal.
+
+**Evaluación en prueba**
+
+![Evaluación en prueba](Reports/Evaluacion%20Prueba/fig_evaluacion_prueba.png)
+
+Calibración por deciles, impago por banda y desempeño mes a mes: en prueba, el impago real por banda va de 4,2 % (A) a 30,5 % (E).
+
+**Importancia de las variables (SHAP)**
+
+![Importancia de las variables (SHAP)](Reports/Interpretabilidad/fig_importancia_global.png)
+
+El subgrado de LendingClub es la variable que más pesa en la PD, y el orden de importancia es casi el mismo en validación y en prueba.
+
+**Política de crédito**
+
+![Política de crédito](Reports/Politica/Fig%20pol%C3%ADtica%20cr%C3%A9dito.png)
+
+Ganancia según el corte de PD, puntos de corte por grado, e impago y ganancia por banda; corresponde al periodo de validación (enero a junio de 2015), no al de prueba.
 
 ## Límites
 
